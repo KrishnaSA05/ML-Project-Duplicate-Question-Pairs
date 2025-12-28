@@ -1,0 +1,78 @@
+2025-12-28 18:59:02,640 - __main__ - INFO - ======================================================================
+2025-12-28 18:59:02,641 - __main__ - INFO - STARTING COMPLETE DATA PIPELINE
+2025-12-28 18:59:02,641 - __main__ - INFO - ======================================================================
+2025-12-28 18:59:02,642 - __main__ - INFO - 
+======================================================================
+2025-12-28 18:59:02,642 - __main__ - INFO - STEP 1: DATA INGESTION
+2025-12-28 18:59:02,642 - __main__ - INFO - ======================================================================
+2025-12-28 18:59:02,656 - src.data_pipeline.ingest - INFO - Configuration loaded from src/config/config.yaml
+2025-12-28 18:59:02,657 - src.data_pipeline.ingest - INFO - Loading raw data from data/raw/train.csv
+2025-12-28 18:59:04,065 - src.data_pipeline.ingest - INFO - Raw data loaded successfully. Shape: (404290, 6)
+2025-12-28 18:59:04,065 - src.data_pipeline.ingest - INFO - Columns: ['id', 'qid1', 'qid2', 'question1', 'question2', 'is_duplicate']
+2025-12-28 18:59:04,160 - src.data_pipeline.ingest - WARNING - Null values found:
+question1       1
+question2       2
+is_duplicate    0
+dtype: int64
+2025-12-28 18:59:04,160 - src.data_pipeline.ingest - INFO - Sampling 30000 rows with random_state=2
+2025-12-28 18:59:04,201 - src.data_pipeline.ingest - INFO - Sampled data shape: (30000, 6)
+2025-12-28 18:59:04,201 - src.data_pipeline.ingest - INFO - Class distribution:
+is_duplicate
+0    19013
+1    10987
+Name: count, dtype: int64
+2025-12-28 18:59:04,201 - src.data_pipeline.ingest - INFO - Duplicate ratio: 36.62%
+2025-12-28 18:59:04,244 - __main__ - INFO - 
+======================================================================
+2025-12-28 18:59:04,244 - __main__ - INFO - STEP 2: DATA PREPROCESSING
+2025-12-28 18:59:04,244 - __main__ - INFO - ======================================================================
+2025-12-28 18:59:04,244 - src.data_pipeline.preprocess - INFO - Starting question preprocessing...
+2025-12-28 18:59:04,273 - src.data_pipeline.preprocess - INFO - Preprocessing question1...
+2025-12-28 18:59:08,733 - src.data_pipeline.preprocess - INFO - Preprocessing question2...
+2025-12-28 18:59:12,843 - src.data_pipeline.preprocess - INFO - Average question1 length: 58.06 characters
+2025-12-28 18:59:12,843 - src.data_pipeline.preprocess - INFO - Average question2 length: 58.62 characters
+2025-12-28 18:59:12,858 - src.data_pipeline.preprocess - WARNING - 1 questions in question2 became empty after preprocessing
+2025-12-28 18:59:12,861 - src.data_pipeline.preprocess - INFO - Saving preprocessed data to data/processed/processed_data.csv
+2025-12-28 18:59:12,994 - src.data_pipeline.preprocess - INFO - File size: 4.05 MB
+2025-12-28 18:59:12,996 - __main__ - INFO - 
+======================================================================
+2025-12-28 18:59:12,996 - __main__ - INFO - STEP 3: DATA VALIDATION
+2025-12-28 18:59:12,996 - __main__ - INFO - ======================================================================
+2025-12-28 18:59:12,997 - src.data_pipeline.validate - INFO - ============================================================
+2025-12-28 18:59:12,997 - src.data_pipeline.validate - INFO - Starting Data Validation
+2025-12-28 18:59:12,997 - src.data_pipeline.validate - INFO - ============================================================
+2025-12-28 18:59:12,997 - src.data_pipeline.validate - INFO - Dataset shape: (30000, 6)
+2025-12-28 18:59:12,997 - src.data_pipeline.validate - INFO - Columns: ['id', 'qid1', 'qid2', 'question1', 'question2', 'is_duplicate']
+2025-12-28 18:59:12,997 - src.data_pipeline.validate - INFO - Checking for missing values...
+2025-12-28 18:59:13,007 - src.data_pipeline.validate - INFO - Checking for duplicate rows...
+2025-12-28 18:59:13,044 - src.data_pipeline.validate - INFO - Checking for empty questions...
+2025-12-28 18:59:13,063 - src.data_pipeline.validate - WARNING - Found 1 empty questions in question2
+2025-12-28 18:59:13,064 - src.data_pipeline.validate - INFO - Checking class distribution...
+2025-12-28 18:59:13,067 - src.data_pipeline.validate - INFO - Class 0 (Not Duplicate): 19013 (63.38%)
+2025-12-28 18:59:13,067 - src.data_pipeline.validate - INFO - Class 1 (Duplicate): 10987 (36.62%)
+2025-12-28 18:59:13,071 - src.data_pipeline.validate - INFO - Checking data types...
+2025-12-28 18:59:13,072 - src.data_pipeline.validate - INFO - id: int64
+2025-12-28 18:59:13,072 - src.data_pipeline.validate - INFO - qid1: int64
+2025-12-28 18:59:13,073 - src.data_pipeline.validate - INFO - qid2: int64
+2025-12-28 18:59:13,073 - src.data_pipeline.validate - INFO - question1: object
+2025-12-28 18:59:13,073 - src.data_pipeline.validate - INFO - question2: object
+2025-12-28 18:59:13,073 - src.data_pipeline.validate - INFO - is_duplicate: int64
+2025-12-28 18:59:13,076 - src.data_pipeline.validate - INFO - Analyzing question lengths...
+2025-12-28 18:59:13,105 - src.data_pipeline.validate - INFO - Question1 - Mean: 58.06, Median: 51.00, Range: [2, 383]
+2025-12-28 18:59:13,106 - src.data_pipeline.validate - INFO - Question2 - Mean: 58.62, Median: 50.00, Range: [0, 1117]
+2025-12-28 18:59:13,106 - src.data_pipeline.validate - INFO - ============================================================
+2025-12-28 18:59:13,106 - src.data_pipeline.validate - INFO - Data Validation Summary
+2025-12-28 18:59:13,106 - src.data_pipeline.validate - INFO - ============================================================
+2025-12-28 18:59:13,107 - src.data_pipeline.validate - WARNING - Issues found: Empty questions detected
+2025-12-28 18:59:13,107 - src.data_pipeline.validate - INFO - ============================================================
+2025-12-28 18:59:13,107 - src.data_pipeline.validate - INFO - Validation report saved to data/validation/validation_report.txt
+2025-12-28 18:59:13,109 - __main__ - INFO - 
+======================================================================
+2025-12-28 18:59:13,109 - __main__ - INFO - PIPELINE SUMMARY
+2025-12-28 18:59:13,110 - __main__ - INFO - ======================================================================
+2025-12-28 18:59:13,110 - __main__ - INFO - Total records processed: 30000
+2025-12-28 18:59:13,110 - __main__ - INFO - Final dataset saved to: data/processed/processed_data.csv
+2025-12-28 18:59:13,110 - __main__ - INFO - Validation report saved to: data/validation/validation_report.txt
+2025-12-28 18:59:13,111 - __main__ - INFO - 
+======================================================================
+2025-12-28 18:59:13,114 - __main__ - INFO - ======================================================================

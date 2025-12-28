@@ -1,0 +1,143 @@
+# MLOps Project Configuration
+# Quora Question Pairs Duplicate Detection
+
+project:
+  name: "quora-question-pairs"
+  version: "1.0.0"
+  description: "Duplicate question detection using advanced ML features"
+
+# Paths
+paths:
+  raw_data: "data/raw/train.csv"
+  processed_data: "data/processed/processed_data.csv"
+  features_data: "data/features/features.csv"
+  models_dir: "src/models/saved_models"
+  logs_dir: "logs"
+  mlflow_dir: "mlflow"
+
+# Data Configuration
+data:
+  sample_size: 30000  # Number of rows to sample from original dataset
+  random_state: 2
+  test_size: 0.2
+  stratify: true  # Stratify by is_duplicate
+
+# Preprocessing
+preprocessing:
+  lowercase: true
+  remove_html: true
+  remove_punctuation: true
+  remove_extra_spaces: true
+
+# Feature Engineering
+features:
+  # Basic features
+  basic_features:
+    - "q1_len"
+    - "q2_len"
+    - "q1_num_words"
+    - "q2_num_words"
+    - "word_common"
+    - "word_total"
+
+  # Token features (cwc, csc, ctc)
+  token_features:
+    enabled: true
+
+  # Length features
+  length_features:
+    enabled: true
+
+  # Fuzzy features
+  fuzzy_features:
+    enabled: true
+
+  # Bag of Words
+  bow:
+    enabled: true
+    max_features: 3000  # Per question (total 6000)
+    min_df: 5
+    max_df: 0.8
+
+# Model Configuration
+models:
+  random_forest:
+    enabled: true
+    n_estimators: 100
+    max_depth: 20
+    min_samples_split: 2
+    min_samples_leaf: 1
+    random_state: 42
+    n_jobs: -1
+
+  xgboost:
+    enabled: true
+    n_estimators: 100
+    max_depth: 7
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42
+    n_jobs: -1
+
+# Hyperparameter Tuning
+tuning:
+  enabled: false  # Set to true when you want to run tuning
+  method: "random_search"  # or "grid_search"
+  cv_folds: 3
+  n_iter: 20  # for random search
+
+  random_forest_params:
+    n_estimators: [100, 200, 300]
+    max_depth: [10, 20, 30, null]
+    min_samples_split: [2, 5, 10]
+    min_samples_leaf: [1, 2, 4]
+
+  xgboost_params:
+    n_estimators: [100, 200, 300]
+    max_depth: [3, 5, 7, 9]
+    learning_rate: [0.01, 0.05, 0.1, 0.2]
+    subsample: [0.6, 0.8, 1.0]
+    colsample_bytree: [0.6, 0.8, 1.0]
+
+# Training Configuration
+training:
+  target_column: "is_duplicate"
+  verbose: true
+
+# Evaluation Metrics
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1"
+    - "roc_auc"
+
+# MLflow Configuration
+mlflow:
+  tracking_uri: "mlflow"
+  experiment_name: "quora-duplicate-detection"
+  run_name_prefix: "run"
+  log_models: true
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: false  # Set to true in development
+  model_path: "src/models/saved_models/best_model.pkl"
+  vectorizer_path: "src/models/saved_models/vectorizer.pkl"
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/app.log"
+
+# Monitoring
+monitoring:
+  enabled: true
+  data_drift_threshold: 0.05
+  model_drift_threshold: 0.1
+  performance_threshold: 0.75

@@ -1,0 +1,189 @@
+Approach 1:
+1. q1 len--> char length of q1
+2. q2 len--> char length of q2
+3. q1 words --> # words in q1
+4. q2 words --> # words in q2
+5. words common --> # of common unique words
+6. words total --> Total # words in q1 + total # of words in q2
+7. word share --> word common / word total
+
+Approach 2:
+Advanced Features
+
+"Sachin is a great batsman."
+tokens = 5 tokens
+words = Sachin, great, batsman
+stopwords = is, a  
+
+1. Token Features
+cwc_min: This is the ratio of the number of common words to the length of the smaller question
+cwc_max: This is the ratio of the number of common words to the length of the larger question
+csc_min: This is the ratio of the number of common stop words to the smaller stop word count among the two questions
+csc_max: This is the ratio of the number of common stop words to the larger stop word count among the two questions 
+ctc_min: This is the ratio of the number of common tokens to the smaller token count among the two questions 
+ctc_max: This is the ratio of the number of common tokens to the larger token count among the two questions
+last_word_eq: 1 if the last word in the two questions is same, 0 otherwise
+first_word_eq: 1 if the first word in the two questions is same, 0 otherwise
+
+2. Length Based Features
+mean_len: Mean of the length of the two questions (number of words) --> q1=10 (tokens) and q2=15 (q1+q2)/2
+abs_len_diff: Absolute difference between the length of the two questions (number of words) (q1-q2)/2
+longest_substr_ratio: Ratio of the length of the longest substring among the two questions to the length of the smaller question 
+
+### distance.lcsubstrings(q1, q2) returns all longest common substrings (character-level, contiguous), as an iterable.
+
+If there are multiple different substrings tied for max length, you’ll get them all.
+
+Example: between "machine learning" and "learning machines", an LCS is " learning" (note the leading space).
+
+strs[0] grabs one of those longest substrings (the first in the list).
+
+len(strs[0]) is its character length.
+
+It’s then normalized by dividing by (min(len(q1), len(q2)) + 1):
+
+The denominator picks the shorter string length (plus 1 to avoid division by zero).
+
+So this yields a value roughly in [0, 1), indicating how large the longest shared chunk is relative to the shorter string.
+
+3. Fuzzy Features
+fuzz_ratio: fuzz_ratio score from fuzzywuzzy
+fuzz_partial_ratio: fuzz_partial_ratio from fuzzywuzzy
+token_sort_ratio: token_sort_ratio from fuzzywuzzy
+token_set_ratio: token_set_ratio from fuzzywuzzy
+
+Sure! Let's explain each fuzzy feature **very simply** with **tiny examples** so you can clearly understand how they differ.
+
+---
+
+## ✅ 1) `fuzz_ratio` (QRatio)
+
+### 📌 What it does
+
+Compares two strings **as-is** (character by character).
+Measures how similar they are overall.
+
+### 🧠 Best for:
+
+* Sentences that are already similar in structure
+
+### ✨ Example
+
+```text
+Q1: "Apple iPhone"
+Q2: "Apple Phone"
+```
+
+Similarity score ≈ **80–90**
+
+Because strings look similar but one word is missing an "i".
+
+---
+
+## ✅ 2) `fuzz_partial_ratio`
+
+### 📌 What it does
+
+Finds **if one string is contained inside another** (substring match).
+
+### 🧠 Best for:
+
+* One text being a **shorter part** of the other
+
+### ✨ Example
+
+```text
+Q1: "How to learn Python fast"
+Q2: "learn Python"
+```
+
+full match inside → score = **100**
+
+Even though the first sentence is longer.
+
+---
+
+## ✅ 3) `token_sort_ratio`
+
+### 📌 What it does
+
+* Break text into words
+* Sort alphabetically
+* Then compare
+
+So **word order does NOT matter**.
+
+### 🧠 Best for:
+
+* Same words but **different order**
+
+### ✨ Example
+
+```text
+Q1: "Learn Python fast"
+Q2: "Python learn fast"
+```
+
+After sorting both → `"fast learn python"`
+
+Match = **100**
+
+If you used normal fuzz_ratio it would be lower, because order changed.
+
+---
+
+## ✅ 4) `token_set_ratio`
+
+### 📌 What it does
+
+* Considers **unique words**
+* Ignores extra repeated words
+* Order does not matter
+
+### 🧠 Best for:
+
+* One sentence has **extra words** but meaning is same
+
+### ✨ Example
+
+```text
+Q1: "Learn Python programming"
+Q2: "Learn Python"
+```
+
+Shared words = `learn python`
+
+Extra word `"programming"` doesn’t hurt much
+Score ≈ **100**
+
+---
+
+## 🎯 Quick Summary Table
+
+| Method             | Idea              | Best When                   | Example Match                                    |
+| ------------------ | ----------------- | --------------------------- | ------------------------------------------------ |
+| `fuzz_ratio`       | Direct comparison | Sentences similar           | `"Apple iPhone"` vs `"Apple Phone"`              |
+| `partial_ratio`    | Substring match   | One text is part of another | `"learn Python"` inside a bigger sentence        |
+| `token_sort_ratio` | Sort words first  | Words in different order    | `"Learn Python fast"` vs `"Python fast learn"`   |
+| `token_set_ratio`  | Unique word match | Extra/missing words         | `"Learn Python"` vs `"Learn Python programming"` |
+
+---
+
+## 🏁 Key Intuition
+
+> Think of them as **smart ways to compare text**:
+
+* ✅ `ratio`: raw similarity
+* ✅ `partial_ratio`: one sentence inside another
+* ✅ `token_sort_ratio`: same words, different order
+* ✅ `token_set_ratio`: same meaning, extra filler words allowed
+
+---
+
+If you'd like, I can:
+
+📌 Create a test code snippet to try these 4 with your own sentences
+📌 Show output for your dataset
+📌 Replace fuzzywuzzy with **rapidfuzz** (faster & recommended)
+
+Want to see an example notebook cell demonstrating all 4?
