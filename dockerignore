@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+notebooks/
+
+# Data files (except raw data needed for training)
+data/processed/
+data/features/
+data/validation/
+
+# Logs
+logs/
+*.log
+
+# MLflow
+mlflow/mlruns/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Documentation
+*.md
+docs/
+
+# Tests (optional - include if needed)
+tests/
+test_*.py
+
+# CI/CD
+.github/
+
+# Temporary files
+*.tmp
+temp/

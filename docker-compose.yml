@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  # Training service
+  train:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.train
+    container_name: quora-train
+    volumes:
+      - ./data:/app/data
+      - ./src/models/saved_models:/app/src/models/saved_models
+      - ./logs:/app/logs
+      - ./mlflow:/app/mlflow
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python src/training/train.py
+    networks:
+      - quora-network
+
+  # API serving service
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.serve
+    container_name: quora-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./src/models/saved_models:/app/src/models/saved_models:ro
+      - ./src/config:/app/src/config:ro
+      - ./logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      - train
+    restart: unless-stopped
+    networks:
+      - quora-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # MLflow UI (optional)
+  mlflow:
+    image: python:3.9-slim
+    container_name: quora-mlflow
+    working_dir: /app
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlflow:/app/mlflow
+    command: >
+      bash -c "pip install mlflow &&
+               mlflow ui --backend-store-uri file:///app/mlflow/mlruns --host 0.0.0.0"
+    networks:
+      - quora-network
+
+networks:
+  quora-network:
+    driver: bridge
+
+volumes:
+  model-data:
+  log-data:

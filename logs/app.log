@@ -76,3 +76,19 @@ Name: count, dtype: int64
 2025-12-28 18:59:13,111 - __main__ - INFO - 
 ======================================================================
 2025-12-28 18:59:13,114 - __main__ - INFO - ======================================================================
+2025-12-28 19:07:53,311 - __main__ - INFO - ============================================================
+2025-12-28 19:07:53,311 - __main__ - INFO - Starting Feature Engineering Pipeline
+2025-12-28 19:07:53,311 - __main__ - INFO - ============================================================
+2025-12-28 19:07:53,315 - __main__ - INFO - Loading processed data from data/processed/processed_data.csv
+2025-12-28 19:07:53,396 - __main__ - INFO - Loaded data shape: (30000, 6)
+2025-12-28 19:07:53,396 - __main__ - INFO - ============================================================
+2025-12-28 19:07:53,396 - __main__ - INFO - Starting Feature Engineering Pipeline
+2025-12-28 19:07:53,397 - __main__ - INFO - ============================================================
+2025-12-28 19:07:53,407 - __main__ - INFO - Extracting basic features...
+2025-12-28 19:07:53,476 - __main__ - INFO - Basic features extracted: q1_len, q2_len, q1_num_words, q2_num_words
+2025-12-28 19:07:53,477 - __main__ - INFO - Extracting word features...
+2025-12-28 19:07:54,299 - __main__ - INFO - Word features extracted: word_common, word_total
+2025-12-28 19:07:54,300 - __main__ - INFO - Extracting token features...
+2025-12-28 19:08:02,190 - __main__ - INFO - Token features extracted: cwc_min, cwc_max, csc_min, csc_max, ctc_min, ctc_max, last_word_eq, first_word_eq
+2025-12-28 19:08:02,190 - __main__ - INFO - Extracting length features...
+2025-12-28 19:08:16,479 - __main__ - ERROR - Feature engineering pipeline failed: list index out of range
