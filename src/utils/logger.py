@@ -1,73 +1,63 @@
 """
-Logging utility for the MLOps project
-Provides centralized logging configuration
+Logging utility module
+Handles logging configuration for the project
+FIXED: Windows Unicode encoding support
 """
 import logging
 import sys
+import io
 from pathlib import Path
-import yaml
-
-
-def setup_logger(name: str, config_path: str = "src/config/config.yaml") -> logging.Logger:
-    """
-    Set up logger with configuration from config.yaml
-
-    Args:
-        name: Logger name (usually __name__)
-        config_path: Path to config.yaml
-
-    Returns:
-        Configured logger instance
-    """
-    # Load config
-    try:
-        with open(config_path, 'r') as f:
-            config = yaml.safe_load(f)
-
-        log_level = config['logging']['level']
-        log_format = config['logging']['format']
-        log_file = config['logging']['file']
-    except Exception as e:
-        # Fallback to defaults if config not available
-        log_level = "INFO"
-        log_format = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
-        log_file = "logs/app.log"
-
-    # Create logs directory if it doesn't exist
-    Path(log_file).parent.mkdir(parents=True, exist_ok=True)
-
-    # Create logger
-    logger = logging.getLogger(name)
-    logger.setLevel(getattr(logging, log_level))
-
-    # Remove existing handlers to avoid duplicates
-    logger.handlers.clear()
-
-    # Console handler
-    console_handler = logging.StreamHandler(sys.stdout)
-    console_handler.setLevel(getattr(logging, log_level))
-    console_formatter = logging.Formatter(log_format)
-    console_handler.setFormatter(console_formatter)
-    logger.addHandler(console_handler)
-
-    # File handler
-    file_handler = logging.FileHandler(log_file)
-    file_handler.setLevel(getattr(logging, log_level))
-    file_formatter = logging.Formatter(log_format)
-    file_handler.setFormatter(file_formatter)
-    logger.addHandler(file_handler)
-
-    return logger
 
 
 def get_logger(name: str) -> logging.Logger:
     """
-    Get or create a logger instance
+    Get or create a logger with the given name
 
     Args:
-        name: Logger name (usually __name__)
+        name: Name of the logger (typically __name__)
 
     Returns:
-        Logger instance
+        Configured logger instance
     """
-    return setup_logger(name)
+    logger = logging.getLogger(name)
+
+    # If logger already has handlers, return it
+    if logger.handlers:
+        return logger
+
+    logger.setLevel(logging.INFO)
+
+    # Console handler with UTF-8 encoding (FIXED for Windows)
+    console_handler = logging.StreamHandler(sys.stdout)
+    console_handler.setLevel(logging.INFO)
+
+    # Fix Windows encoding issues with Unicode characters
+    if sys.platform == 'win32':
+        console_handler.stream = io.TextIOWrapper(
+            sys.stdout.buffer,
+            encoding='utf-8',
+            errors='replace'  # Replace unencodable chars instead of crashing
+        )
+
+    console_formatter = logging.Formatter(
+        '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    )
+    console_handler.setFormatter(console_formatter)
+
+    # File handler (always UTF-8)
+    log_dir = Path('logs')
+    log_dir.mkdir(exist_ok=True)
+    log_file = log_dir / 'app.log'
+
+    file_handler = logging.FileHandler(log_file, encoding='utf-8')
+    file_handler.setLevel(logging.INFO)
+    file_formatter = logging.Formatter(
+        '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    )
+    file_handler.setFormatter(file_formatter)
+
+    # Add both handlers
+    logger.addHandler(console_handler)
+    logger.addHandler(file_handler)
+
+    return logger

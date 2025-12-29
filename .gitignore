@@ -1,1 +1,36 @@
-/features.txt
+# ========================
+# Python cache
+# ========================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+**/__pycache__/
+
+# ========================
+# Logs & reports
+# ========================
+logs/
+*.log
+
+# ========================
+# Models / artifacts
+# ========================
+src/models/saved_models/
+*.pkl
+
+# ========================
+# Data
+# ========================
+data/raw/*.csv
+data/processed/*.csv
+data/features/*.csv
+data/validation/*.txt
+
+# ========================
+# MLflow
+# ========================
+mlflow/
+mlruns/
+**/mlflow/
+**/mlruns/

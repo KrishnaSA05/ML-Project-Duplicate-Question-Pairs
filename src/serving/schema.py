@@ -19,7 +19,7 @@ class QuestionPair(BaseModel):
         return v.strip()
 
     class Config:
-        schema_extra = {
+        json_schema_extra = {
             "example": {
                 "question1": "What is the best way to learn Python?",
                 "question2": "How can I learn Python programming effectively?"
@@ -32,7 +32,7 @@ class BatchQuestionPairs(BaseModel):
     pairs: List[QuestionPair] = Field(..., description="List of question pairs", min_items=1, max_items=100)
 
     class Config:
-        schema_extra = {
+        json_schema_extra = {
             "example": {
                 "pairs": [
                     {
@@ -56,7 +56,7 @@ class PredictionResponse(BaseModel):
     question2_processed: str = Field(..., description="Preprocessed question 2")
 
     class Config:
-        schema_extra = {
+        json_schema_extra = {
             "example": {
                 "is_duplicate": 1,
                 "confidence": 0.87,
@@ -72,7 +72,7 @@ class BatchPredictionResponse(BaseModel):
     total_processed: int = Field(..., description="Total number of pairs processed")
 
     class Config:
-        schema_extra = {
+        json_schema_extra = {
             "example": {
                 "predictions": [
                     {
@@ -102,7 +102,7 @@ class HealthResponse(BaseModel):
     version: str = Field(..., description="API version")
 
     class Config:
-        schema_extra = {
+        json_schema_extra = {
             "example": {
                 "status": "healthy",
                 "model_loaded": True,
@@ -119,7 +119,7 @@ class ErrorResponse(BaseModel):
     detail: Optional[str] = Field(None, description="Detailed error information")
 
     class Config:
-        schema_extra = {
+        json_schema_extra = {
             "example": {
                 "error": "Prediction failed",
                 "detail": "Invalid input format"

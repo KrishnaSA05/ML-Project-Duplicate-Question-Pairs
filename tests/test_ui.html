@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Duplicate Checker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 80px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        #result.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-duplicate {
+            background: #fee;
+            border: 2px solid #f44336;
+        }
+
+        .result-not-duplicate {
+            background: #efe;
+            border: 2px solid #4caf50;
+        }
+
+        .result-header {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .result-duplicate .result-header {
+            color: #d32f2f;
+        }
+
+        .result-not-duplicate .result-header {
+            color: #388e3c;
+        }
+
+        .result-details {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .result-row {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        .result-row strong {
+            color: #555;
+        }
+
+        .confidence-bar {
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: width 0.5s;
+        }
+
+        .error {
+            background: #fff3cd;
+            border: 2px solid #ff9800;
+            color: #856404;
+        }
+
+        .examples {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        .examples h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .example-btn {
+            display: inline-block;
+            margin: 5px;
+            padding: 8px 15px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .example-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Question Duplicate Checker</h1>
+        <p class="subtitle">Test your duplicate question detection model</p>
+
+        <div class="input-group">
+            <label for="q1">Question 1:</label>
+            <textarea id="q1" placeholder="Enter your first question here..."></textarea>
+        </div>
+
+        <div class="input-group">
+            <label for="q2">Question 2:</label>
+            <textarea id="q2" placeholder="Enter your second question here..."></textarea>
+        </div>
+
+        <button id="checkBtn" onclick="checkDuplicate()">
+            Check if Duplicate
+        </button>
+
+        <div id="result"></div>
+
+        <div class="examples">
+            <h3>📚 Try These Examples:</h3>
+            <button class="example-btn" onclick="loadExample(1)">
+                Python Learning (Duplicate)
+            </button>
+            <button class="example-btn" onclick="loadExample(2)">
+                Different Topics (Not Duplicate)
+            </button>
+            <button class="example-btn" onclick="loadExample(3)">
+                ML vs AI (Similar)
+            </button>
+            <button class="example-btn" onclick="loadExample(4)">
+                Sky Blue (Paraphrase)
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const examples = {
+            1: {
+                q1: "How do I learn Python programming?",
+                q2: "What is the best way to study Python?"
+            },
+            2: {
+                q1: "What is Python?",
+                q2: "How do I bake a chocolate cake?"
+            },
+            3: {
+                q1: "What is machine learning?",
+                q2: "Can you explain artificial intelligence?"
+            },
+            4: {
+                q1: "Why is the sky blue?",
+                q2: "What causes the blue color of the sky?"
+            }
+        };
+
+        function loadExample(num) {
+            const example = examples[num];
+            document.getElementById('q1').value = example.q1;
+            document.getElementById('q2').value = example.q2;
+        }
+
+        async function checkDuplicate() {
+            const q1 = document.getElementById('q1').value.trim();
+            const q2 = document.getElementById('q2').value.trim();
+            const resultDiv = document.getElementById('result');
+            const checkBtn = document.getElementById('checkBtn');
+
+            // Validation
+            if (!q1 || !q2) {
+                resultDiv.className = 'error';
+                resultDiv.innerHTML = '<strong>⚠️ Error:</strong> Please enter both questions!';
+                resultDiv.classList.add('show');
+                return;
+            }
+
+            // Show loading
+            checkBtn.disabled = true;
+            checkBtn.innerHTML = '<span class="loader"></span> Checking...';
+            resultDiv.classList.remove('show');
+
+            try {
+                const response = await fetch('http://localhost:8000/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        question1: q1,
+                        question2: q2
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('API request failed');
+                }
+
+                const result = await response.json();
+                displayResult(result);
+
+            } catch (error) {
+                resultDiv.className = 'error';
+                resultDiv.innerHTML = `
+                    <strong>❌ Connection Error</strong><br><br>
+                    Make sure your API is running:<br>
+                    <code>uvicorn src.serving.app:app --reload</code>
+                `;
+                resultDiv.classList.add('show');
+            } finally {
+                checkBtn.disabled = false;
+                checkBtn.innerHTML = 'Check if Duplicate';
+            }
+        }
+
+        function displayResult(result) {
+            const resultDiv = document.getElementById('result');
+            const isDuplicate = result.is_duplicate === 1;
+            const confidence = result.confidence;
+            const confidencePercent = (confidence * 100).toFixed(1);
+
+            resultDiv.className = isDuplicate ? 'result-duplicate' : 'result-not-duplicate';
+
+            resultDiv.innerHTML = `
+                <div class="result-header">
+                    ${isDuplicate ? '🔴 DUPLICATE QUESTIONS' : '🟢 NOT DUPLICATE'}
+                </div>
+
+                <div class="confidence-bar">
+                    <div class="confidence-fill" style="width: ${confidencePercent}%">
+                        ${confidencePercent}% Confidence
+                    </div>
+                </div>
+
+                <div class="result-details">
+                    <div class="result-row">
+                        <strong>Processed Question 1:</strong><br>
+                        "${result.question1_processed}"
+                    </div>
+                    <div class="result-row">
+                        <strong>Processed Question 2:</strong><br>
+                        "${result.question2_processed}"
+                    </div>
+                </div>
+            `;
+
+            resultDiv.classList.add('show');
+        }
+
+        // Allow Enter key in textarea (Shift+Enter for new line)
+        document.querySelectorAll('textarea').forEach(textarea => {
+            textarea.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    checkDuplicate();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

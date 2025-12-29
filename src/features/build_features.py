@@ -202,9 +202,17 @@ def fetch_length_features(row):
     # Average token length
     length_features[1] = (len(q1_tokens) + len(q2_tokens)) / 2
 
-    # Longest common substring ratio
-    strs = list(distance.lcsubstrings(q1, q2))
-    length_features[2] = len(strs[0]) / (min(len(q1), len(q2)) + 1)
+    # Longest common substring ratio (guard against empty results)
+    try:
+        strs = list(distance.lcsubstrings(q1, q2))
+        min_len = min(len(q1), len(q2))
+        if len(strs) > 0 and min_len > 0:
+            length_features[2] = len(strs[0]) / (min_len + 1)
+        else:
+            length_features[2] = 0.0
+    except Exception:
+        # If lcsubstrings fails for any reason, default to 0
+        length_features[2] = 0.0
 
     return length_features
 
@@ -282,53 +290,61 @@ def extract_fuzzy_features(df: pd.DataFrame) -> pd.DataFrame:
 
 # ==================== BOW FEATURES ====================
 
-def extract_bow_features(df: pd.DataFrame, config: dict, mode='train'):
+def extract_bow_features(df, config, mode='train'):
     """
-    Extract Bag of Words features using CountVectorizer
-
-    Args:
-        df: DataFrame with question1 and question2 columns
-        config: Configuration dictionary
-        mode: 'train' to fit vectorizer, 'test' to transform only
-
-    Returns:
-        DataFrame with BOW features added, vectorizer object
+    Extract Bag of Words features
+    FIXED: Handles NaN values properly
     """
     logger.info(f"Extracting BOW features (mode={mode})...")
-
-    max_features = config['features']['bow']['max_features']
-
-    # Merge all questions
+    
+    bow_config = config['features']['bow']
+    max_features = bow_config['max_features']
+    
+    # ✅ FIX 1: Fill NaN values with empty strings BEFORE extraction
+    df['question1'] = df['question1'].fillna('')
+    df['question2'] = df['question2'].fillna('')
+    
+    # ✅ FIX 2: Convert to string to ensure no non-string types
+    df['question1'] = df['question1'].astype(str)
+    df['question2'] = df['question2'].astype(str)
+    
+    # Combine all questions
     questions = list(df['question1']) + list(df['question2'])
-
+    
+    # ✅ FIX 3: Remove empty strings
+    questions = [q if q.strip() else 'empty' for q in questions]
+    
     if mode == 'train':
-        # Fit and transform
+        # Fit vectorizer on training data
         cv = CountVectorizer(max_features=max_features)
         q_bow = cv.fit_transform(questions).toarray()
-
+        
         # Save vectorizer
-        vectorizer_path = Path(config['api']['vectorizer_path'])
-        vectorizer_path.parent.mkdir(parents=True, exist_ok=True)
+        vectorizer_path = config['api']['vectorizer_path']
+        Path(vectorizer_path).parent.mkdir(parents=True, exist_ok=True)
         joblib.dump(cv, vectorizer_path)
         logger.info(f"Vectorizer saved to {vectorizer_path}")
-    else:
-        # Load and transform
+        
+    else:  # test mode
+        # Load pre-fitted vectorizer
         vectorizer_path = config['api']['vectorizer_path']
         cv = joblib.load(vectorizer_path)
         q_bow = cv.transform(questions).toarray()
         logger.info(f"Vectorizer loaded from {vectorizer_path}")
-
+    
     # Split back into q1 and q2
-    q1_bow, q2_bow = np.vsplit(q_bow, 2)
-
-    # Create DataFrames
+    n = len(df)
+    q1_bow = q_bow[:n]
+    q2_bow = q_bow[n:]
+    
+    # Create DataFrame
     temp_df1 = pd.DataFrame(q1_bow, index=df.index)
     temp_df2 = pd.DataFrame(q2_bow, index=df.index)
-    temp_df = pd.concat([temp_df1, temp_df2], axis=1)
-
-    logger.info(f"BOW features extracted: {temp_df.shape[1]} features ({max_features} per question)")
-
-    return temp_df, cv
+    bow_df = pd.concat([temp_df1, temp_df2], axis=1)
+    
+    logger.info(f"BOW features extracted: {bow_df.shape[1]} features ({max_features} per question)")
+    
+    return bow_df, cv
 
 
 # ==================== MAIN PIPELINE ====================
