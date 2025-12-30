@@ -34,3 +34,8 @@ mlflow/
 mlruns/
 **/mlflow/
 **/mlruns/
+
+# ========================
+# Some other files
+# ========================
+catboost_info/

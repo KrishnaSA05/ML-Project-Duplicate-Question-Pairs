@@ -807,3 +807,661 @@ training data did not have the following fields: bow_q1_995, bow_q1_1880, bow_q2
 2025-12-29 20:33:13,210 - src.features.build_features - INFO - Length features extracted: abs_len_diff, mean_len, longest_substr_ratio
 2025-12-29 20:33:13,211 - src.features.build_features - INFO - Extracting fuzzy features...
 2025-12-29 20:33:13,213 - src.features.build_features - INFO - Fuzzy features extracted: fuzz_ratio, fuzz_partial_ratio, token_sort_ratio, token_set_ratio
+2025-12-30 19:25:31,777 - __main__ - INFO - ======================================================================
+2025-12-30 19:25:31,778 - __main__ - INFO - STARTING COMPLETE ML PIPELINE
+2025-12-30 19:25:31,778 - __main__ - INFO - ======================================================================
+2025-12-30 19:25:31,778 - __main__ - INFO - 
+======================================================================
+2025-12-30 19:25:31,779 - __main__ - INFO - STEP 1/3: DATA PIPELINE
+2025-12-30 19:25:31,779 - __main__ - INFO - ======================================================================
+2025-12-30 19:25:35,272 - __main__ - ERROR - 
+❌ Pipeline failed: cannot import name 'preprocess_data' from 'src.data_pipeline.preprocess' (C:\Users\KRISHNA\Documents\GitHub\ML-Project-Duplicate-Question-Pairs\src\data_pipeline\preprocess.py)
+2025-12-30 19:25:35,272 - __main__ - ERROR - 
+Fatal error: cannot import name 'preprocess_data' from 'src.data_pipeline.preprocess' (C:\Users\KRISHNA\Documents\GitHub\ML-Project-Duplicate-Question-Pairs\src\data_pipeline\preprocess.py)
+2025-12-30 19:30:36,245 - __main__ - INFO - ======================================================================
+2025-12-30 19:30:36,246 - __main__ - INFO - STARTING COMPLETE ML PIPELINE
+2025-12-30 19:30:36,246 - __main__ - INFO - ======================================================================
+2025-12-30 19:30:36,262 - __main__ - INFO - 
+======================================================================
+2025-12-30 19:30:36,262 - __main__ - INFO - STEP 1/3: DATA PIPELINE
+2025-12-30 19:30:36,262 - __main__ - INFO - ======================================================================
+2025-12-30 19:30:37,421 - __main__ - WARNING - Could not import preprocess_data, trying alternate names...
+2025-12-30 19:30:37,426 - __main__ - INFO - Running data ingestion...
+2025-12-30 19:30:37,426 - src.data_pipeline.ingest - ERROR - Error loading config: expected str, bytes or os.PathLike object, not dict
+2025-12-30 19:30:37,427 - __main__ - ERROR - 
+Pipeline failed: expected str, bytes or os.PathLike object, not dict
+2025-12-30 19:30:37,427 - __main__ - ERROR - Error type: TypeError
+2025-12-30 19:30:37,430 - __main__ - ERROR - Traceback:
+Traceback (most recent call last):
+  File "C:\Users\KRISHNA\Documents\GitHub\ML-Project-Duplicate-Question-Pairs\main.py", line 85, in run_complete_pipeline
+    df = ingest_data(config)
+  File "C:\Users\KRISHNA\Documents\GitHub\ML-Project-Duplicate-Question-Pairs\src\data_pipeline\ingest.py", line 130, in ingest_data
+    config = load_config(config_path)
+  File "C:\Users\KRISHNA\Documents\GitHub\ML-Project-Duplicate-Question-Pairs\src\data_pipeline\ingest.py", line 20, in load_config
+    with open(config_path, 'r') as f:
+         ~~~~^^^^^^^^^^^^^^^^^^
+TypeError: expected str, bytes or os.PathLike object, not dict
+
+2025-12-30 19:30:37,430 - __main__ - ERROR - 
+Fatal error: expected str, bytes or os.PathLike object, not dict
+2025-12-30 19:32:28,505 - __main__ - INFO - ======================================================================
+2025-12-30 19:32:28,505 - __main__ - INFO - STARTING COMPLETE ML PIPELINE
+2025-12-30 19:32:28,506 - __main__ - INFO - ======================================================================
+2025-12-30 19:32:28,506 - __main__ - INFO - 
+======================================================================
+2025-12-30 19:32:28,506 - __main__ - INFO - STEP 1/3: DATA PIPELINE
+2025-12-30 19:32:28,507 - __main__ - INFO - ======================================================================
+2025-12-30 19:32:29,268 - __main__ - WARNING - Could not import preprocess_data, trying alternate names...
+2025-12-30 19:32:29,272 - __main__ - INFO - Running data ingestion...
+2025-12-30 19:32:29,288 - src.data_pipeline.ingest - INFO - Configuration loaded from src/config/config.yaml
+2025-12-30 19:32:29,289 - src.data_pipeline.ingest - INFO - Loading raw data from data/raw/train.csv
+2025-12-30 19:32:31,000 - src.data_pipeline.ingest - INFO - Raw data loaded successfully. Shape: (404290, 6)
+2025-12-30 19:32:31,000 - src.data_pipeline.ingest - INFO - Columns: ['id', 'qid1', 'qid2', 'question1', 'question2', 'is_duplicate']
+2025-12-30 19:32:31,104 - src.data_pipeline.ingest - WARNING - Null values found:
+question1       1
+question2       2
+is_duplicate    0
+dtype: int64
+2025-12-30 19:32:31,105 - src.data_pipeline.ingest - INFO - Raw data validation passed ✓
+2025-12-30 19:32:31,105 - src.data_pipeline.ingest - INFO - Sampling 30000 rows with random_state=2
+2025-12-30 19:32:31,132 - src.data_pipeline.ingest - INFO - Sampled data shape: (30000, 6)
+2025-12-30 19:32:31,136 - src.data_pipeline.ingest - INFO - Class distribution:
+is_duplicate
+0    19013
+1    10987
+Name: count, dtype: int64
+2025-12-30 19:32:31,138 - src.data_pipeline.ingest - INFO - Duplicate ratio: 36.62%
+2025-12-30 19:32:31,138 - src.data_pipeline.ingest - INFO - Data ingestion completed successfully ✓
+2025-12-30 19:32:31,191 - __main__ - INFO - Running data preprocessing...
+2025-12-30 19:32:31,213 - __main__ - INFO - Running data validation...
+2025-12-30 19:32:31,214 - src.data_pipeline.validate - INFO - ============================================================
+2025-12-30 19:32:31,214 - src.data_pipeline.validate - INFO - Starting Data Validation
+2025-12-30 19:32:31,214 - src.data_pipeline.validate - INFO - ============================================================
+2025-12-30 19:32:31,215 - __main__ - ERROR - 
+❌ Pipeline failed: 'str' object has no attribute 'shape'
+2025-12-30 19:32:31,215 - __main__ - ERROR - Error type: AttributeError
+2025-12-30 19:32:31,220 - __main__ - ERROR - Traceback:
+Traceback (most recent call last):
+  File "C:\Users\KRISHNA\Documents\GitHub\ML-Project-Duplicate-Question-Pairs\main.py", line 93, in run_complete_pipeline
+    validate_data(config_path)  # ✅ Pass path string
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\KRISHNA\Documents\GitHub\ML-Project-Duplicate-Question-Pairs\src\data_pipeline\validate.py", line 228, in validate_data
+    logger.info(f"Dataset shape: {df.shape}")
+                                  ^^^^^^^^
+AttributeError: 'str' object has no attribute 'shape'
+
+2025-12-30 19:32:31,220 - __main__ - ERROR - 
+❌ Fatal error: 'str' object has no attribute 'shape'
+2025-12-30 19:34:14,276 - __main__ - INFO - ======================================================================
+2025-12-30 19:34:14,277 - __main__ - INFO - STARTING COMPLETE ML PIPELINE
+2025-12-30 19:34:14,277 - __main__ - INFO - ======================================================================
+2025-12-30 19:34:14,290 - __main__ - INFO - 
+======================================================================
+2025-12-30 19:34:14,290 - __main__ - INFO - STEP 1/3: DATA PIPELINE
+2025-12-30 19:34:14,290 - __main__ - INFO - ======================================================================
+2025-12-30 19:34:15,062 - __main__ - WARNING - Could not import preprocess_data, trying alternate names...
+2025-12-30 19:34:15,067 - __main__ - INFO - Running data ingestion...
+2025-12-30 19:34:15,084 - src.data_pipeline.ingest - INFO - Configuration loaded from src/config/config.yaml
+2025-12-30 19:34:15,084 - src.data_pipeline.ingest - INFO - Loading raw data from data/raw/train.csv
+2025-12-30 19:34:16,295 - src.data_pipeline.ingest - INFO - Raw data loaded successfully. Shape: (404290, 6)
+2025-12-30 19:34:16,295 - src.data_pipeline.ingest - INFO - Columns: ['id', 'qid1', 'qid2', 'question1', 'question2', 'is_duplicate']
+2025-12-30 19:34:16,405 - src.data_pipeline.ingest - WARNING - Null values found:
+question1       1
+question2       2
+is_duplicate    0
+dtype: int64
+2025-12-30 19:34:16,405 - src.data_pipeline.ingest - INFO - Raw data validation passed ✓
+2025-12-30 19:34:16,406 - src.data_pipeline.ingest - INFO - Sampling 30000 rows with random_state=2
+2025-12-30 19:34:16,437 - src.data_pipeline.ingest - INFO - Sampled data shape: (30000, 6)
+2025-12-30 19:34:16,439 - src.data_pipeline.ingest - INFO - Class distribution:
+is_duplicate
+0    19013
+1    10987
+Name: count, dtype: int64
+2025-12-30 19:34:16,440 - src.data_pipeline.ingest - INFO - Duplicate ratio: 36.62%
+2025-12-30 19:34:16,440 - src.data_pipeline.ingest - INFO - Data ingestion completed successfully ✓
+2025-12-30 19:34:16,485 - __main__ - INFO - ✓ Data ingestion completed! Shape: (30000, 6)
+2025-12-30 19:34:16,485 - __main__ - INFO - Running data preprocessing...
+2025-12-30 19:34:16,504 - __main__ - ERROR - 
+❌ Pipeline failed: 'str' object has no attribute 'shape'
+2025-12-30 19:34:16,504 - __main__ - ERROR - Error type: AttributeError
+2025-12-30 19:34:16,506 - __main__ - ERROR - Traceback:
+Traceback (most recent call last):
+  File "C:\Users\KRISHNA\Documents\GitHub\ML-Project-Duplicate-Question-Pairs\main.py", line 89, in run_complete_pipeline
+    logger.info(f"✓ Preprocessing completed! Shape: {df.shape}")
+                                                     ^^^^^^^^
+AttributeError: 'str' object has no attribute 'shape'
+
+2025-12-30 19:34:16,510 - __main__ - ERROR - 
+❌ Fatal error: 'str' object has no attribute 'shape'
+2025-12-30 19:36:02,968 - __main__ - INFO - ======================================================================
+2025-12-30 19:36:02,969 - __main__ - INFO - STARTING COMPLETE ML PIPELINE
+2025-12-30 19:36:02,969 - __main__ - INFO - ======================================================================
+2025-12-30 19:36:02,992 - __main__ - INFO - 
+======================================================================
+2025-12-30 19:36:02,992 - __main__ - INFO - STEP 1/3: DATA PIPELINE
+2025-12-30 19:36:02,992 - __main__ - INFO - ======================================================================
+2025-12-30 19:36:03,186 - __main__ - WARNING - Could not import preprocess_data, trying alternate names...
+2025-12-30 19:36:03,192 - __main__ - INFO - Running data ingestion...
+2025-12-30 19:36:03,213 - src.data_pipeline.ingest - INFO - Configuration loaded from src/config/config.yaml
+2025-12-30 19:36:03,213 - src.data_pipeline.ingest - INFO - Loading raw data from data/raw/train.csv
+2025-12-30 19:36:04,596 - src.data_pipeline.ingest - INFO - Raw data loaded successfully. Shape: (404290, 6)
+2025-12-30 19:36:04,596 - src.data_pipeline.ingest - INFO - Columns: ['id', 'qid1', 'qid2', 'question1', 'question2', 'is_duplicate']
+2025-12-30 19:36:04,661 - src.data_pipeline.ingest - WARNING - Null values found:
+question1       1
+question2       2
+is_duplicate    0
+dtype: int64
+2025-12-30 19:36:04,661 - src.data_pipeline.ingest - INFO - Raw data validation passed ✓
+2025-12-30 19:36:04,661 - src.data_pipeline.ingest - INFO - Sampling 30000 rows with random_state=2
+2025-12-30 19:36:04,681 - src.data_pipeline.ingest - INFO - Sampled data shape: (30000, 6)
+2025-12-30 19:36:04,684 - src.data_pipeline.ingest - INFO - Class distribution:
+is_duplicate
+0    19013
+1    10987
+Name: count, dtype: int64
+2025-12-30 19:36:04,684 - src.data_pipeline.ingest - INFO - Duplicate ratio: 36.62%
+2025-12-30 19:36:04,684 - src.data_pipeline.ingest - INFO - Data ingestion completed successfully ✓
+2025-12-30 19:36:04,704 - __main__ - INFO - ✓ Data ingestion completed! Shape: (30000, 6)
+2025-12-30 19:36:04,705 - __main__ - INFO - Running data preprocessing...
+2025-12-30 19:36:04,708 - __main__ - INFO - Loading preprocessed data from srcconfigconfigyaml
+2025-12-30 19:36:04,709 - __main__ - ERROR - 
+❌ Pipeline failed: [Errno 2] No such file or directory: 'srcconfigconfigyaml'
+2025-12-30 19:36:04,709 - __main__ - ERROR - Error type: FileNotFoundError
+2025-12-30 19:36:04,709 - __main__ - ERROR - 
+Full traceback:
+2025-12-30 19:36:04,713 - __main__ - ERROR - Traceback (most recent call last):
+  File "C:\Users\KRISHNA\Documents\GitHub\ML-Project-Duplicate-Question-Pairs\main.py", line 86, in run_complete_pipeline
+    df = pd.read_csv(result)
+  File "D:\Softwares\anaconda3\Lib\site-packages\pandas\io\parsers\readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "D:\Softwares\anaconda3\Lib\site-packages\pandas\io\parsers\readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "D:\Softwares\anaconda3\Lib\site-packages\pandas\io\parsers\readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\Softwares\anaconda3\Lib\site-packages\pandas\io\parsers\readers.py", line 1880, in _make_engine
+    self.handles = get_handle(
+                   ~~~~~~~~~~^
+        f,
+        ^^
+    ...<6 lines>...
+        storage_options=self.options.get("storage_options", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\Softwares\anaconda3\Lib\site-packages\pandas\io\common.py", line 873, in get_handle
+    handle = open(
+        handle,
+    ...<3 lines>...
+        newline="",
+    )
+FileNotFoundError: [Errno 2] No such file or directory: 'srcconfigconfigyaml'
+
+2025-12-30 19:36:04,714 - __main__ - ERROR - 
+❌ Fatal error: [Errno 2] No such file or directory: 'srcconfigconfigyaml'
+2025-12-30 19:37:19,929 - __main__ - INFO - ======================================================================
+2025-12-30 19:37:19,929 - __main__ - INFO - STARTING COMPLETE ML PIPELINE
+2025-12-30 19:37:19,929 - __main__ - INFO - ======================================================================
+2025-12-30 19:37:19,949 - __main__ - INFO - 
+======================================================================
+2025-12-30 19:37:19,950 - __main__ - INFO - STEP 1/3: DATA PIPELINE
+2025-12-30 19:37:19,950 - __main__ - INFO - ======================================================================
+2025-12-30 19:37:20,118 - __main__ - WARNING - Could not import preprocess_data
+2025-12-30 19:37:20,124 - __main__ - INFO - Running data ingestion...
+2025-12-30 19:37:20,140 - src.data_pipeline.ingest - INFO - Configuration loaded from src/config/config.yaml
+2025-12-30 19:37:20,140 - src.data_pipeline.ingest - INFO - Loading raw data from data/raw/train.csv
+2025-12-30 19:37:21,439 - src.data_pipeline.ingest - INFO - Raw data loaded successfully. Shape: (404290, 6)
+2025-12-30 19:37:21,440 - src.data_pipeline.ingest - INFO - Columns: ['id', 'qid1', 'qid2', 'question1', 'question2', 'is_duplicate']
+2025-12-30 19:37:21,545 - src.data_pipeline.ingest - WARNING - Null values found:
+question1       1
+question2       2
+is_duplicate    0
+dtype: int64
+2025-12-30 19:37:21,545 - src.data_pipeline.ingest - INFO - Raw data validation passed ✓
+2025-12-30 19:37:21,545 - src.data_pipeline.ingest - INFO - Sampling 30000 rows with random_state=2
+2025-12-30 19:37:21,569 - src.data_pipeline.ingest - INFO - Sampled data shape: (30000, 6)
+2025-12-30 19:37:21,571 - src.data_pipeline.ingest - INFO - Class distribution:
+is_duplicate
+0    19013
+1    10987
+Name: count, dtype: int64
+2025-12-30 19:37:21,572 - src.data_pipeline.ingest - INFO - Duplicate ratio: 36.62%
+2025-12-30 19:37:21,572 - src.data_pipeline.ingest - INFO - Data ingestion completed successfully ✓
+2025-12-30 19:37:21,612 - __main__ - INFO - ✓ Data ingestion completed! Shape: (30000, 6)
+2025-12-30 19:37:21,613 - __main__ - INFO - Running data preprocessing...
+2025-12-30 19:37:21,615 - __main__ - INFO - Loading preprocessed data from data/processed/processed_data.csv
+2025-12-30 19:37:21,723 - __main__ - INFO - ✓ Preprocessing completed! Shape: (30000, 6)
+2025-12-30 19:37:21,723 - __main__ - INFO - Running data validation...
+2025-12-30 19:37:21,723 - __main__ - WARNING - Validation had issues, continuing...
+2025-12-30 19:37:21,724 - __main__ - INFO - ✓ Data pipeline completed successfully!
+2025-12-30 19:37:21,724 - __main__ - INFO - 
+======================================================================
+2025-12-30 19:37:21,724 - __main__ - INFO - STEP 2/3: FEATURE ENGINEERING
+2025-12-30 19:37:21,724 - __main__ - INFO - ======================================================================
+2025-12-30 19:37:24,668 - __main__ - INFO - Building features (this may take 1-2 minutes)...
+2025-12-30 19:37:24,669 - src.features.build_features - INFO - ============================================================
+2025-12-30 19:37:24,669 - src.features.build_features - INFO - Starting Feature Engineering Pipeline
+2025-12-30 19:37:24,669 - src.features.build_features - INFO - ============================================================
+2025-12-30 19:37:24,686 - __main__ - ERROR - 
+❌ Pipeline failed: 'str' object has no attribute 'copy'
+2025-12-30 19:37:24,686 - __main__ - ERROR - Error type: AttributeError
+2025-12-30 19:37:24,686 - __main__ - ERROR - 
+Full traceback:
+2025-12-30 19:37:24,688 - __main__ - ERROR - Traceback (most recent call last):
+  File "C:\Users\KRISHNA\Documents\GitHub\ML-Project-Duplicate-Question-Pairs\main.py", line 99, in run_complete_pipeline
+    build_features(config_path)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\KRISHNA\Documents\GitHub\ML-Project-Duplicate-Question-Pairs\src\features\build_features.py", line 372, in build_features
+    df_features = df.copy()
+                  ^^^^^^^
+AttributeError: 'str' object has no attribute 'copy'
+
+2025-12-30 19:37:24,689 - __main__ - ERROR - 
+❌ Fatal error: 'str' object has no attribute 'copy'
+2025-12-30 19:38:50,054 - __main__ - INFO - ======================================================================
+2025-12-30 19:38:50,054 - __main__ - INFO - STARTING COMPLETE ML PIPELINE
+2025-12-30 19:38:50,055 - __main__ - INFO - ======================================================================
+2025-12-30 19:38:50,074 - __main__ - INFO - 
+======================================================================
+2025-12-30 19:38:50,074 - __main__ - INFO - STEP 1/3: DATA PIPELINE
+2025-12-30 19:38:50,074 - __main__ - INFO - ======================================================================
+2025-12-30 19:38:50,221 - __main__ - INFO - Running data ingestion...
+2025-12-30 19:38:50,237 - src.data_pipeline.ingest - INFO - Configuration loaded from src/config/config.yaml
+2025-12-30 19:38:50,237 - src.data_pipeline.ingest - INFO - Loading raw data from data/raw/train.csv
+2025-12-30 19:38:51,409 - src.data_pipeline.ingest - INFO - Raw data loaded successfully. Shape: (404290, 6)
+2025-12-30 19:38:51,409 - src.data_pipeline.ingest - INFO - Columns: ['id', 'qid1', 'qid2', 'question1', 'question2', 'is_duplicate']
+2025-12-30 19:38:51,502 - src.data_pipeline.ingest - WARNING - Null values found:
+question1       1
+question2       2
+is_duplicate    0
+dtype: int64
+2025-12-30 19:38:51,503 - src.data_pipeline.ingest - INFO - Raw data validation passed ✓
+2025-12-30 19:38:51,503 - src.data_pipeline.ingest - INFO - Sampling 30000 rows with random_state=2
+2025-12-30 19:38:51,523 - src.data_pipeline.ingest - INFO - Sampled data shape: (30000, 6)
+2025-12-30 19:38:51,525 - src.data_pipeline.ingest - INFO - Class distribution:
+is_duplicate
+0    19013
+1    10987
+Name: count, dtype: int64
+2025-12-30 19:38:51,526 - src.data_pipeline.ingest - INFO - Duplicate ratio: 36.62%
+2025-12-30 19:38:51,526 - src.data_pipeline.ingest - INFO - Data ingestion completed successfully ✓
+2025-12-30 19:38:51,561 - __main__ - INFO - ✓ Data ingestion completed! Shape: (30000, 6)
+2025-12-30 19:38:51,561 - __main__ - INFO - Running data preprocessing...
+2025-12-30 19:38:51,563 - __main__ - INFO - Loading preprocessed data from data/processed/processed_data.csv
+2025-12-30 19:38:51,660 - __main__ - INFO - ✓ Preprocessing completed! Shape: (30000, 6)
+2025-12-30 19:38:51,661 - __main__ - INFO - Running data validation...
+2025-12-30 19:38:51,661 - __main__ - WARNING - Validation had issues, continuing...
+2025-12-30 19:38:51,661 - __main__ - INFO - ✓ Data pipeline completed successfully!
+2025-12-30 19:38:51,662 - __main__ - INFO - 
+======================================================================
+2025-12-30 19:38:51,662 - __main__ - INFO - STEP 2/3: FEATURE ENGINEERING
+2025-12-30 19:38:51,662 - __main__ - INFO - ======================================================================
+2025-12-30 19:38:53,064 - __main__ - INFO - Building features (this may take 1-2 minutes)...
+2025-12-30 19:38:53,065 - src.features.build_features - INFO - ============================================================
+2025-12-30 19:38:53,065 - src.features.build_features - INFO - Starting Feature Engineering Pipeline
+2025-12-30 19:38:53,065 - src.features.build_features - INFO - ============================================================
+2025-12-30 19:38:53,084 - src.features.build_features - INFO - Extracting basic features...
+2025-12-30 19:38:53,179 - src.features.build_features - INFO - Basic features extracted: q1_len, q2_len, q1_num_words, q2_num_words
+2025-12-30 19:38:53,180 - src.features.build_features - INFO - Extracting word features...
+2025-12-30 19:38:54,109 - src.features.build_features - INFO - Word features extracted: word_common, word_total
+2025-12-30 19:38:54,109 - src.features.build_features - INFO - Extracting token features...
+2025-12-30 19:39:02,646 - src.features.build_features - INFO - Token features extracted: cwc_min, cwc_max, csc_min, csc_max, ctc_min, ctc_max, last_word_eq, first_word_eq
+2025-12-30 19:39:02,651 - src.features.build_features - INFO - Extracting length features...
+2025-12-30 19:39:15,647 - src.features.build_features - INFO - Length features extracted: abs_len_diff, mean_len, longest_substr_ratio
+2025-12-30 19:39:15,650 - src.features.build_features - INFO - Extracting fuzzy features...
+2025-12-30 19:39:19,034 - src.features.build_features - INFO - Fuzzy features extracted: fuzz_ratio, fuzz_partial_ratio, token_sort_ratio, token_set_ratio
+2025-12-30 19:39:19,047 - src.features.build_features - INFO - Engineered features shape: (30000, 22)
+2025-12-30 19:39:19,047 - src.features.build_features - INFO - Extracting BOW features (mode=train)...
+2025-12-30 19:39:20,264 - src.features.build_features - INFO - Vectorizer saved to src/models/saved_models/vectorizer.pkl
+2025-12-30 19:39:28,459 - src.features.build_features - INFO - BOW features extracted: 6000 features (3000 per question)
+2025-12-30 19:39:34,648 - src.features.build_features - INFO - Final features shape: (30000, 6022)
+2025-12-30 19:40:23,747 - src.features.build_features - INFO - Features saved to data/features/features.csv
+2025-12-30 19:40:23,748 - src.features.build_features - INFO - ============================================================
+2025-12-30 19:40:23,748 - src.features.build_features - INFO - Feature Engineering Completed Successfully! ✓
+2025-12-30 19:40:23,749 - src.features.build_features - INFO - ============================================================
+2025-12-30 19:40:23,801 - __main__ - INFO - Loading features from data/features/features.csv
+2025-12-30 19:40:48,706 - __main__ - INFO - ✓ Feature engineering completed! Shape: (30000, 6022)
+2025-12-30 19:40:48,714 - __main__ - INFO -    Number of features: 6021
+2025-12-30 19:40:48,717 - __main__ - INFO - 
+======================================================================
+2025-12-30 19:40:48,717 - __main__ - INFO - STEP 3/3: MODEL TRAINING
+2025-12-30 19:40:48,717 - __main__ - INFO - ======================================================================
+2025-12-30 19:40:49,518 - __main__ - ERROR - 
+❌ Pipeline failed: No module named 'lightgbm'
+2025-12-30 19:40:49,518 - __main__ - ERROR - Error type: ModuleNotFoundError
+2025-12-30 19:40:49,519 - __main__ - ERROR - 
+Full traceback:
+2025-12-30 19:40:49,525 - __main__ - ERROR - Traceback (most recent call last):
+  File "C:\Users\KRISHNA\Documents\GitHub\ML-Project-Duplicate-Question-Pairs\main.py", line 119, in run_complete_pipeline
+    from src.training.train import train_models
+  File "C:\Users\KRISHNA\Documents\GitHub\ML-Project-Duplicate-Question-Pairs\src\training\train.py", line 14, in <module>
+    from lightgbm import LGBMClassifier
+ModuleNotFoundError: No module named 'lightgbm'
+
+2025-12-30 19:40:49,525 - __main__ - ERROR - 
+❌ Fatal error: No module named 'lightgbm'
+2025-12-30 19:43:42,413 - __main__ - INFO - ======================================================================
+2025-12-30 19:43:42,414 - __main__ - INFO - STARTING COMPLETE ML PIPELINE
+2025-12-30 19:43:42,414 - __main__ - INFO - ======================================================================
+2025-12-30 19:43:42,430 - __main__ - INFO - 
+======================================================================
+2025-12-30 19:43:42,430 - __main__ - INFO - STEP 1/3: DATA PIPELINE
+2025-12-30 19:43:42,431 - __main__ - INFO - ======================================================================
+2025-12-30 19:43:42,607 - __main__ - INFO - Running data ingestion...
+2025-12-30 19:43:42,621 - src.data_pipeline.ingest - INFO - Configuration loaded from src/config/config.yaml
+2025-12-30 19:43:42,621 - src.data_pipeline.ingest - INFO - Loading raw data from data/raw/train.csv
+2025-12-30 19:43:44,128 - src.data_pipeline.ingest - INFO - Raw data loaded successfully. Shape: (404290, 6)
+2025-12-30 19:43:44,128 - src.data_pipeline.ingest - INFO - Columns: ['id', 'qid1', 'qid2', 'question1', 'question2', 'is_duplicate']
+2025-12-30 19:43:44,244 - src.data_pipeline.ingest - WARNING - Null values found:
+question1       1
+question2       2
+is_duplicate    0
+dtype: int64
+2025-12-30 19:43:44,245 - src.data_pipeline.ingest - INFO - Raw data validation passed ✓
+2025-12-30 19:43:44,245 - src.data_pipeline.ingest - INFO - Sampling 30000 rows with random_state=2
+2025-12-30 19:43:44,274 - src.data_pipeline.ingest - INFO - Sampled data shape: (30000, 6)
+2025-12-30 19:43:44,277 - src.data_pipeline.ingest - INFO - Class distribution:
+is_duplicate
+0    19013
+1    10987
+Name: count, dtype: int64
+2025-12-30 19:43:44,278 - src.data_pipeline.ingest - INFO - Duplicate ratio: 36.62%
+2025-12-30 19:43:44,278 - src.data_pipeline.ingest - INFO - Data ingestion completed successfully ✓
+2025-12-30 19:43:44,316 - __main__ - INFO - ✓ Data ingestion completed! Shape: (30000, 6)
+2025-12-30 19:43:44,317 - __main__ - INFO - Running data preprocessing...
+2025-12-30 19:43:44,324 - __main__ - INFO - Loading preprocessed data from data/processed/processed_data.csv
+2025-12-30 19:43:44,442 - __main__ - INFO - ✓ Preprocessing completed! Shape: (30000, 6)
+2025-12-30 19:43:44,442 - __main__ - INFO - Running data validation...
+2025-12-30 19:43:44,443 - __main__ - WARNING - Validation had issues, continuing...
+2025-12-30 19:43:44,443 - __main__ - INFO - ✓ Data pipeline completed successfully!
+2025-12-30 19:43:44,443 - __main__ - INFO - 
+======================================================================
+2025-12-30 19:43:44,443 - __main__ - INFO - STEP 2/3: FEATURE ENGINEERING
+2025-12-30 19:43:44,443 - __main__ - INFO - ======================================================================
+2025-12-30 19:43:46,962 - __main__ - INFO - Building features (this may take 1-2 minutes)...
+2025-12-30 19:43:46,962 - src.features.build_features - INFO - ============================================================
+2025-12-30 19:43:46,963 - src.features.build_features - INFO - Starting Feature Engineering Pipeline
+2025-12-30 19:43:46,964 - src.features.build_features - INFO - ============================================================
+2025-12-30 19:43:46,987 - src.features.build_features - INFO - Extracting basic features...
+2025-12-30 19:43:47,106 - src.features.build_features - INFO - Basic features extracted: q1_len, q2_len, q1_num_words, q2_num_words
+2025-12-30 19:43:47,107 - src.features.build_features - INFO - Extracting word features...
+2025-12-30 19:43:48,375 - src.features.build_features - INFO - Word features extracted: word_common, word_total
+2025-12-30 19:43:48,375 - src.features.build_features - INFO - Extracting token features...
+2025-12-30 19:43:56,916 - src.features.build_features - INFO - Token features extracted: cwc_min, cwc_max, csc_min, csc_max, ctc_min, ctc_max, last_word_eq, first_word_eq
+2025-12-30 19:43:56,921 - src.features.build_features - INFO - Extracting length features...
+2025-12-30 19:44:10,084 - src.features.build_features - INFO - Length features extracted: abs_len_diff, mean_len, longest_substr_ratio
+2025-12-30 19:44:10,088 - src.features.build_features - INFO - Extracting fuzzy features...
+2025-12-30 19:44:13,420 - src.features.build_features - INFO - Fuzzy features extracted: fuzz_ratio, fuzz_partial_ratio, token_sort_ratio, token_set_ratio
+2025-12-30 19:44:13,429 - src.features.build_features - INFO - Engineered features shape: (30000, 22)
+2025-12-30 19:44:13,429 - src.features.build_features - INFO - Extracting BOW features (mode=train)...
+2025-12-30 19:44:14,675 - src.features.build_features - INFO - Vectorizer saved to src/models/saved_models/vectorizer.pkl
+2025-12-30 19:44:22,371 - src.features.build_features - INFO - BOW features extracted: 6000 features (3000 per question)
+2025-12-30 19:44:27,673 - src.features.build_features - INFO - Final features shape: (30000, 6022)
+2025-12-30 19:45:15,943 - src.features.build_features - INFO - Features saved to data/features/features.csv
+2025-12-30 19:45:15,943 - src.features.build_features - INFO - ============================================================
+2025-12-30 19:45:15,944 - src.features.build_features - INFO - Feature Engineering Completed Successfully! ✓
+2025-12-30 19:45:15,944 - src.features.build_features - INFO - ============================================================
+2025-12-30 19:45:16,069 - __main__ - INFO - Loading features from data/features/features.csv
+2025-12-30 19:45:39,983 - __main__ - INFO - ✓ Feature engineering completed! Shape: (30000, 6022)
+2025-12-30 19:45:39,996 - __main__ - INFO -    Number of features: 6021
+2025-12-30 19:45:39,997 - __main__ - INFO - 
+======================================================================
+2025-12-30 19:45:39,998 - __main__ - INFO - STEP 3/3: MODEL TRAINING
+2025-12-30 19:45:39,999 - __main__ - INFO - ======================================================================
+2025-12-30 19:45:44,273 - __main__ - ERROR - 
+❌ Pipeline failed: No module named 'catboost'
+2025-12-30 19:45:44,274 - __main__ - ERROR - Error type: ModuleNotFoundError
+2025-12-30 19:45:44,274 - __main__ - ERROR - 
+Full traceback:
+2025-12-30 19:45:44,277 - __main__ - ERROR - Traceback (most recent call last):
+  File "C:\Users\KRISHNA\Documents\GitHub\ML-Project-Duplicate-Question-Pairs\main.py", line 119, in run_complete_pipeline
+    from src.training.train import train_models
+  File "C:\Users\KRISHNA\Documents\GitHub\ML-Project-Duplicate-Question-Pairs\src\training\train.py", line 15, in <module>
+    from catboost import CatBoostClassifier
+ModuleNotFoundError: No module named 'catboost'
+
+2025-12-30 19:45:44,277 - __main__ - ERROR - 
+❌ Fatal error: No module named 'catboost'
+2025-12-30 19:46:36,833 - __main__ - INFO - ======================================================================
+2025-12-30 19:46:36,833 - __main__ - INFO - STARTING COMPLETE ML PIPELINE
+2025-12-30 19:46:36,833 - __main__ - INFO - ======================================================================
+2025-12-30 19:46:36,847 - __main__ - INFO - 
+======================================================================
+2025-12-30 19:46:36,848 - __main__ - INFO - STEP 1/3: DATA PIPELINE
+2025-12-30 19:46:36,848 - __main__ - INFO - ======================================================================
+2025-12-30 19:46:36,996 - __main__ - INFO - Running data ingestion...
+2025-12-30 19:46:37,010 - src.data_pipeline.ingest - INFO - Configuration loaded from src/config/config.yaml
+2025-12-30 19:46:37,010 - src.data_pipeline.ingest - INFO - Loading raw data from data/raw/train.csv
+2025-12-30 19:46:38,144 - src.data_pipeline.ingest - INFO - Raw data loaded successfully. Shape: (404290, 6)
+2025-12-30 19:46:38,144 - src.data_pipeline.ingest - INFO - Columns: ['id', 'qid1', 'qid2', 'question1', 'question2', 'is_duplicate']
+2025-12-30 19:46:38,235 - src.data_pipeline.ingest - WARNING - Null values found:
+question1       1
+question2       2
+is_duplicate    0
+dtype: int64
+2025-12-30 19:46:38,235 - src.data_pipeline.ingest - INFO - Raw data validation passed ✓
+2025-12-30 19:46:38,236 - src.data_pipeline.ingest - INFO - Sampling 30000 rows with random_state=2
+2025-12-30 19:46:38,261 - src.data_pipeline.ingest - INFO - Sampled data shape: (30000, 6)
+2025-12-30 19:46:38,264 - src.data_pipeline.ingest - INFO - Class distribution:
+is_duplicate
+0    19013
+1    10987
+Name: count, dtype: int64
+2025-12-30 19:46:38,266 - src.data_pipeline.ingest - INFO - Duplicate ratio: 36.62%
+2025-12-30 19:46:38,266 - src.data_pipeline.ingest - INFO - Data ingestion completed successfully ✓
+2025-12-30 19:46:38,297 - __main__ - INFO - ✓ Data ingestion completed! Shape: (30000, 6)
+2025-12-30 19:46:38,297 - __main__ - INFO - Running data preprocessing...
+2025-12-30 19:46:38,303 - __main__ - INFO - Loading preprocessed data from data/processed/processed_data.csv
+2025-12-30 19:46:38,399 - __main__ - INFO - ✓ Preprocessing completed! Shape: (30000, 6)
+2025-12-30 19:46:38,399 - __main__ - INFO - Running data validation...
+2025-12-30 19:46:38,399 - __main__ - WARNING - Validation had issues, continuing...
+2025-12-30 19:46:38,400 - __main__ - INFO - ✓ Data pipeline completed successfully!
+2025-12-30 19:46:38,400 - __main__ - INFO - 
+======================================================================
+2025-12-30 19:46:38,400 - __main__ - INFO - STEP 2/3: FEATURE ENGINEERING
+2025-12-30 19:46:38,400 - __main__ - INFO - ======================================================================
+2025-12-30 19:46:40,390 - __main__ - INFO - Building features (this may take 1-2 minutes)...
+2025-12-30 19:46:40,390 - src.features.build_features - INFO - ============================================================
+2025-12-30 19:46:40,390 - src.features.build_features - INFO - Starting Feature Engineering Pipeline
+2025-12-30 19:46:40,390 - src.features.build_features - INFO - ============================================================
+2025-12-30 19:46:40,410 - src.features.build_features - INFO - Extracting basic features...
+2025-12-30 19:46:40,525 - src.features.build_features - INFO - Basic features extracted: q1_len, q2_len, q1_num_words, q2_num_words
+2025-12-30 19:46:40,526 - src.features.build_features - INFO - Extracting word features...
+2025-12-30 19:46:41,580 - src.features.build_features - INFO - Word features extracted: word_common, word_total
+2025-12-30 19:46:41,580 - src.features.build_features - INFO - Extracting token features...
+2025-12-30 19:46:49,790 - src.features.build_features - INFO - Token features extracted: cwc_min, cwc_max, csc_min, csc_max, ctc_min, ctc_max, last_word_eq, first_word_eq
+2025-12-30 19:46:49,793 - src.features.build_features - INFO - Extracting length features...
+2025-12-30 19:47:02,645 - src.features.build_features - INFO - Length features extracted: abs_len_diff, mean_len, longest_substr_ratio
+2025-12-30 19:47:02,648 - src.features.build_features - INFO - Extracting fuzzy features...
+2025-12-30 19:47:05,916 - src.features.build_features - INFO - Fuzzy features extracted: fuzz_ratio, fuzz_partial_ratio, token_sort_ratio, token_set_ratio
+2025-12-30 19:47:05,922 - src.features.build_features - INFO - Engineered features shape: (30000, 22)
+2025-12-30 19:47:05,923 - src.features.build_features - INFO - Extracting BOW features (mode=train)...
+2025-12-30 19:47:06,978 - src.features.build_features - INFO - Vectorizer saved to src/models/saved_models/vectorizer.pkl
+2025-12-30 19:47:11,840 - src.features.build_features - INFO - BOW features extracted: 6000 features (3000 per question)
+2025-12-30 19:47:17,192 - src.features.build_features - INFO - Final features shape: (30000, 6022)
+2025-12-30 19:48:00,330 - src.features.build_features - INFO - Features saved to data/features/features.csv
+2025-12-30 19:48:00,332 - src.features.build_features - INFO - ============================================================
+2025-12-30 19:48:00,332 - src.features.build_features - INFO - Feature Engineering Completed Successfully! ✓
+2025-12-30 19:48:00,333 - src.features.build_features - INFO - ============================================================
+2025-12-30 19:48:00,448 - __main__ - INFO - Loading features from data/features/features.csv
+2025-12-30 19:48:21,680 - __main__ - INFO - ✓ Feature engineering completed! Shape: (30000, 6022)
+2025-12-30 19:48:21,686 - __main__ - INFO -    Number of features: 6021
+2025-12-30 19:48:21,687 - __main__ - INFO - 
+======================================================================
+2025-12-30 19:48:21,688 - __main__ - INFO - STEP 3/3: MODEL TRAINING
+2025-12-30 19:48:21,688 - __main__ - INFO - ======================================================================
+2025-12-30 19:48:27,776 - __main__ - INFO - Training all enabled models...
+2025-12-30 19:48:27,780 - __main__ - INFO - (This will take 5-10 minutes)
+2025-12-30 19:48:27,828 - src.training.train - INFO - Loading features...
+2025-12-30 19:48:49,378 - src.training.train - INFO - Features loaded. Shape: (30000, 6022)
+2025-12-30 19:48:50,013 - src.training.train - INFO - Features shape: (30000, 6021)
+2025-12-30 19:48:50,013 - src.training.train - INFO - Target shape: (30000,)
+2025-12-30 19:48:50,040 - src.training.train - INFO - Target distribution:
+is_duplicate
+0    19013
+1    10987
+Name: count, dtype: int64
+2025-12-30 19:48:52,161 - src.training.train - INFO - Train set: (24000, 6021)
+2025-12-30 19:48:52,162 - src.training.train - INFO - Test set: (6000, 6021)
+2025-12-30 19:48:53,024 - src.training.train - INFO - 
+MLflow Run ID: c87fff1882ff429a915086f1fc2acdba
+2025-12-30 19:48:53,024 - src.training.train - INFO - ============================================================
+2025-12-30 19:48:53,025 - src.training.train - INFO - Training Random Forest Classifier
+2025-12-30 19:48:53,025 - src.training.train - INFO - ============================================================
+2025-12-30 19:48:53,058 - src.training.train - INFO - Training model...
+2025-12-30 19:49:05,588 - src.training.train - INFO - Training completed ✓
+2025-12-30 19:49:06,232 - src.training.evaluate - INFO - 
+Evaluating RandomForest...
+2025-12-30 19:49:06,910 - src.training.evaluate - INFO - 
+RandomForest Evaluation Metrics:
+2025-12-30 19:49:06,910 - src.training.evaluate - INFO -   Accuracy:  0.7540
+2025-12-30 19:49:06,911 - src.training.evaluate - INFO -   Precision: 0.6962
+2025-12-30 19:49:06,911 - src.training.evaluate - INFO -   Recall:    0.5822
+2025-12-30 19:49:06,911 - src.training.evaluate - INFO -   F1 Score:  0.6341
+2025-12-30 19:49:06,912 - src.training.evaluate - INFO -   ROC AUC:   0.8428
+2025-12-30 19:49:06,914 - src.training.evaluate - INFO - 
+Confusion Matrix:
+2025-12-30 19:49:06,914 - src.training.evaluate - INFO -   TN: 3245   FP: 558   
+2025-12-30 19:49:06,915 - src.training.evaluate - INFO -   FN: 918    TP: 1279  
+2025-12-30 19:49:19,088 - src.models.model_registry - INFO - Model saved to src\models\saved_models\random_forest_20251230_194919.pkl
+2025-12-30 19:49:19,089 - src.models.model_registry - INFO - Metadata saved to src\models\saved_models\random_forest_20251230_194919_metadata.json
+2025-12-30 19:49:19,089 - src.training.train - INFO - Random Forest Accuracy: 0.7540
+2025-12-30 19:49:19,133 - src.training.train - INFO - 
+MLflow Run ID: 8f12db9eba9742c998c678ea26df437a
+2025-12-30 19:49:19,134 - src.training.train - INFO - ============================================================
+2025-12-30 19:49:19,134 - src.training.train - INFO - Training XGBoost Classifier
+2025-12-30 19:49:19,136 - src.training.train - INFO - ============================================================
+2025-12-30 19:49:19,146 - src.training.train - INFO - Training model...
+2025-12-30 19:49:49,113 - src.training.train - INFO - Training completed ✓
+2025-12-30 19:49:49,115 - src.training.evaluate - INFO - 
+Evaluating XGBoost...
+2025-12-30 19:49:51,329 - src.training.evaluate - INFO - 
+XGBoost Evaluation Metrics:
+2025-12-30 19:49:51,329 - src.training.evaluate - INFO -   Accuracy:  0.7845
+2025-12-30 19:49:51,329 - src.training.evaluate - INFO -   Precision: 0.7104
+2025-12-30 19:49:51,329 - src.training.evaluate - INFO -   Recall:    0.6946
+2025-12-30 19:49:51,329 - src.training.evaluate - INFO -   F1 Score:  0.7024
+2025-12-30 19:49:51,330 - src.training.evaluate - INFO -   ROC AUC:   0.8716
+2025-12-30 19:49:51,331 - src.training.evaluate - INFO - 
+Confusion Matrix:
+2025-12-30 19:49:51,332 - src.training.evaluate - INFO -   TN: 3181   FP: 622   
+2025-12-30 19:49:51,332 - src.training.evaluate - INFO -   FN: 671    TP: 1526  
+2025-12-30 19:49:57,209 - src.models.model_registry - INFO - Model saved to src\models\saved_models\xgboost_20251230_194957.pkl
+2025-12-30 19:49:57,211 - src.models.model_registry - INFO - Metadata saved to src\models\saved_models\xgboost_20251230_194957_metadata.json
+2025-12-30 19:49:57,211 - src.training.train - INFO - XGBoost Accuracy: 0.7845
+2025-12-30 19:49:57,278 - src.training.train - INFO - 
+MLflow Run ID: 598545cffdab453fa7fab4d0569b0024
+2025-12-30 19:49:57,278 - src.training.train - INFO - ============================================================
+2025-12-30 19:49:57,279 - src.training.train - INFO - Training LightGBM Classifier
+2025-12-30 19:49:57,279 - src.training.train - INFO - ============================================================
+2025-12-30 19:49:57,303 - src.training.train - INFO - Training model...
+2025-12-30 19:50:04,656 - src.training.train - INFO - Training completed ✓
+2025-12-30 19:50:04,661 - src.training.evaluate - INFO - 
+Evaluating LightGBM...
+2025-12-30 19:50:05,674 - src.training.evaluate - INFO - 
+LightGBM Evaluation Metrics:
+2025-12-30 19:50:05,677 - src.training.evaluate - INFO -   Accuracy:  0.7948
+2025-12-30 19:50:05,679 - src.training.evaluate - INFO -   Precision: 0.7270
+2025-12-30 19:50:05,680 - src.training.evaluate - INFO -   Recall:    0.7041
+2025-12-30 19:50:05,680 - src.training.evaluate - INFO -   F1 Score:  0.7154
+2025-12-30 19:50:05,681 - src.training.evaluate - INFO -   ROC AUC:   0.8815
+2025-12-30 19:50:05,683 - src.training.evaluate - INFO - 
+Confusion Matrix:
+2025-12-30 19:50:05,693 - src.training.evaluate - INFO -   TN: 3222   FP: 581   
+2025-12-30 19:50:05,700 - src.training.evaluate - INFO -   FN: 650    TP: 1547  
+2025-12-30 19:50:12,240 - src.models.model_registry - INFO - Model saved to src\models\saved_models\lightgbm_20251230_195012.pkl
+2025-12-30 19:50:12,242 - src.models.model_registry - INFO - Metadata saved to src\models\saved_models\lightgbm_20251230_195012_metadata.json
+2025-12-30 19:50:12,242 - src.training.train - INFO - LightGBM Accuracy: 0.7948
+2025-12-30 19:50:12,306 - src.training.train - INFO - 
+MLflow Run ID: 2d0c99d431254f20abc716e9cff48cf3
+2025-12-30 19:50:12,309 - src.training.train - INFO - ============================================================
+2025-12-30 19:50:12,310 - src.training.train - INFO - Training CatBoost Classifier
+2025-12-30 19:50:12,321 - src.training.train - INFO - ============================================================
+2025-12-30 19:50:12,345 - src.training.train - INFO - Training model...
+2025-12-30 19:50:38,623 - src.training.train - INFO - Training completed ✓
+2025-12-30 19:50:38,628 - src.training.evaluate - INFO - 
+Evaluating CatBoost...
+2025-12-30 19:50:39,597 - src.training.evaluate - INFO - 
+CatBoost Evaluation Metrics:
+2025-12-30 19:50:39,597 - src.training.evaluate - INFO -   Accuracy:  0.8020
+2025-12-30 19:50:39,597 - src.training.evaluate - INFO -   Precision: 0.7326
+2025-12-30 19:50:39,598 - src.training.evaluate - INFO -   Recall:    0.7233
+2025-12-30 19:50:39,598 - src.training.evaluate - INFO -   F1 Score:  0.7279
+2025-12-30 19:50:39,598 - src.training.evaluate - INFO -   ROC AUC:   0.8843
+2025-12-30 19:50:39,600 - src.training.evaluate - INFO - 
+Confusion Matrix:
+2025-12-30 19:50:39,600 - src.training.evaluate - INFO -   TN: 3223   FP: 580   
+2025-12-30 19:50:39,601 - src.training.evaluate - INFO -   FN: 608    TP: 1589  
+2025-12-30 19:50:45,492 - src.models.model_registry - INFO - Model saved to src\models\saved_models\catboost_20251230_195045.pkl
+2025-12-30 19:50:45,494 - src.models.model_registry - INFO - Metadata saved to src\models\saved_models\catboost_20251230_195045_metadata.json
+2025-12-30 19:50:45,494 - src.training.train - INFO - CatBoost Accuracy: 0.8020
+2025-12-30 19:50:45,497 - src.training.train - INFO - ============================================================
+2025-12-30 19:50:45,498 - src.training.train - INFO - Best Model: CATBOOST
+2025-12-30 19:50:45,498 - src.training.train - INFO - Accuracy: 0.8020
+2025-12-30 19:50:45,498 - src.training.train - INFO - ============================================================
+2025-12-30 19:50:45,515 - src.models.model_registry - INFO - Loading model from src\models\saved_models\catboost_20251230_195045.pkl
+2025-12-30 19:50:45,543 - src.models.model_registry - INFO - Model loaded successfully
+2025-12-30 19:50:45,640 - src.models.model_registry - INFO - Best model copied to src\models\saved_models\best_model.pkl for API serving
+2025-12-30 19:50:45,829 - __main__ - INFO - ✓ Model training completed successfully!
+2025-12-30 19:50:45,829 - __main__ - INFO - 
+======================================================================
+2025-12-30 19:50:45,830 - __main__ - INFO - 🎉 PIPELINE COMPLETED SUCCESSFULLY!
+2025-12-30 19:50:45,830 - __main__ - INFO - ======================================================================
+2025-12-30 19:50:45,831 - __main__ - INFO - 
+📊 TRAINED MODELS SUMMARY:
+2025-12-30 19:50:45,831 - __main__ - INFO - ======================================================================
+2025-12-30 19:50:45,831 - __main__ - INFO - 
+1. CATBOOST
+2025-12-30 19:50:45,832 - __main__ - INFO -    ├─ Accuracy:  0.8020 (80.20%)
+2025-12-30 19:50:45,832 - __main__ - INFO -    ├─ Precision: 0.7326
+2025-12-30 19:50:45,832 - __main__ - INFO -    ├─ Recall:    0.7233
+2025-12-30 19:50:45,833 - __main__ - INFO -    ├─ F1 Score:  0.7279
+2025-12-30 19:50:45,833 - __main__ - INFO -    └─ ROC-AUC:   0.8843
+2025-12-30 19:50:45,833 - __main__ - INFO - 
+2. LIGHTGBM
+2025-12-30 19:50:45,833 - __main__ - INFO -    ├─ Accuracy:  0.7948 (79.48%)
+2025-12-30 19:50:45,834 - __main__ - INFO -    ├─ Precision: 0.7270
+2025-12-30 19:50:45,834 - __main__ - INFO -    ├─ Recall:    0.7041
+2025-12-30 19:50:45,834 - __main__ - INFO -    ├─ F1 Score:  0.7154
+2025-12-30 19:50:45,835 - __main__ - INFO -    └─ ROC-AUC:   0.8815
+2025-12-30 19:50:45,835 - __main__ - INFO - 
+3. XGBOOST
+2025-12-30 19:50:45,835 - __main__ - INFO -    ├─ Accuracy:  0.7845 (78.45%)
+2025-12-30 19:50:45,836 - __main__ - INFO -    ├─ Precision: 0.7104
+2025-12-30 19:50:45,836 - __main__ - INFO -    ├─ Recall:    0.6946
+2025-12-30 19:50:45,836 - __main__ - INFO -    ├─ F1 Score:  0.7024
+2025-12-30 19:50:45,837 - __main__ - INFO -    └─ ROC-AUC:   0.8716
+2025-12-30 19:50:45,837 - __main__ - INFO - 
+4. RANDOM_FOREST
+2025-12-30 19:50:45,837 - __main__ - INFO -    ├─ Accuracy:  0.7540 (75.40%)
+2025-12-30 19:50:45,838 - __main__ - INFO -    ├─ Precision: 0.6962
+2025-12-30 19:50:45,838 - __main__ - INFO -    ├─ Recall:    0.5822
+2025-12-30 19:50:45,838 - __main__ - INFO -    ├─ F1 Score:  0.6341
+2025-12-30 19:50:45,839 - __main__ - INFO -    └─ ROC-AUC:   0.8428
+2025-12-30 19:50:45,839 - __main__ - INFO - 
+======================================================================
+2025-12-30 19:50:45,839 - __main__ - INFO - 🏆 BEST MODEL: CATBOOST
+2025-12-30 19:50:45,840 - __main__ - INFO - ======================================================================
+2025-12-30 19:50:45,840 - __main__ - INFO -    Accuracy: 0.8020 (80.20%)
+2025-12-30 19:50:45,840 - __main__ - INFO -    ROC-AUC:  0.8843
+2025-12-30 19:50:45,841 - __main__ - INFO - 
+======================================================================
+2025-12-30 19:50:45,841 - __main__ - INFO - 🚀 NEXT STEPS:
+2025-12-30 19:50:45,841 - __main__ - INFO - ======================================================================
+2025-12-30 19:50:45,842 - __main__ - INFO - 
+1. Start the API server:
+2025-12-30 19:50:45,842 - __main__ - INFO -    uvicorn src.serving.app:app --reload
+2025-12-30 19:50:45,842 - __main__ - INFO - 
+2. Access API docs:
+2025-12-30 19:50:45,843 - __main__ - INFO -    http://localhost:8000/docs
+2025-12-30 19:50:45,843 - __main__ - INFO - 
+3. Test with web UI:
+2025-12-30 19:50:45,843 - __main__ - INFO -    Open test_ui.html in your browser
+2025-12-30 19:50:45,843 - __main__ - INFO - 
+4. Compare all models:
+2025-12-30 19:50:45,844 - __main__ - INFO -    python compare_models.py
+2025-12-30 19:50:45,844 - __main__ - INFO - 
+======================================================================
+2025-12-30 19:50:45,844 - __main__ - INFO - ✅ Your ML Pipeline is Ready!
+2025-12-30 19:50:45,844 - __main__ - INFO - ======================================================================

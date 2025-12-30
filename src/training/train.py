@@ -1,6 +1,7 @@
 """
 Model Training Module
-Trains RandomForest and XGBoost models with MLflow tracking
+Trains RandomForest, XGBoost, LightGBM, and CatBoost models with MLflow tracking
+UPDATED: Now includes LightGBM and CatBoost training
 """
 import pandas as pd
 import numpy as np
@@ -10,6 +11,8 @@ import sys
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from xgboost import XGBClassifier
+from lightgbm import LGBMClassifier
+from catboost import CatBoostClassifier
 import mlflow
 import mlflow.sklearn
 import mlflow.xgboost
@@ -40,15 +43,12 @@ def load_features(config: dict):
         X_train, X_test, y_train, y_test
     """
     logger.info("Loading features...")
-
     features_path = config['paths']['features_data']
     df = pd.read_csv(features_path)
-
     logger.info(f"Features loaded. Shape: {df.shape}")
 
     # Separate features and target
     target_col = config['training']['target_column']
-
     if target_col not in df.columns:
         raise ValueError(f"Target column '{target_col}' not found in features")
 
@@ -175,9 +175,108 @@ def train_xgboost(X_train, y_train, config: dict, mlflow_run=None):
     return model
 
 
+def train_lightgbm(X_train, y_train, config: dict, mlflow_run=None):
+    """
+    Train LightGBM model
+
+    Args:
+        X_train: Training features
+        y_train: Training labels
+        config: Configuration dictionary
+        mlflow_run: MLflow run context (optional)
+
+    Returns:
+        Trained model
+    """
+    logger.info("="*60)
+    logger.info("Training LightGBM Classifier")
+    logger.info("="*60)
+
+    lgbm_config = config['models']['lightgbm']
+
+    # Create model
+    model = LGBMClassifier(
+        n_estimators=lgbm_config['n_estimators'],
+        max_depth=lgbm_config['max_depth'],
+        learning_rate=lgbm_config['learning_rate'],
+        num_leaves=lgbm_config['num_leaves'],
+        subsample=lgbm_config['subsample'],
+        colsample_bytree=lgbm_config['colsample_bytree'],
+        random_state=lgbm_config['random_state'],
+        n_jobs=lgbm_config['n_jobs'],
+        verbose=lgbm_config['verbose']
+    )
+
+    # Log parameters to MLflow
+    if mlflow_run:
+        mlflow.log_params({
+            'model_type': 'LightGBM',
+            'n_estimators': lgbm_config['n_estimators'],
+            'max_depth': lgbm_config['max_depth'],
+            'learning_rate': lgbm_config['learning_rate'],
+            'num_leaves': lgbm_config['num_leaves'],
+            'subsample': lgbm_config['subsample'],
+            'colsample_bytree': lgbm_config['colsample_bytree']
+        })
+
+    # Train model
+    logger.info("Training model...")
+    model.fit(X_train, y_train)
+    logger.info("Training completed ✓")
+
+    return model
+
+
+def train_catboost(X_train, y_train, config: dict, mlflow_run=None):
+    """
+    Train CatBoost model
+
+    Args:
+        X_train: Training features
+        y_train: Training labels
+        config: Configuration dictionary
+        mlflow_run: MLflow run context (optional)
+
+    Returns:
+        Trained model
+    """
+    logger.info("="*60)
+    logger.info("Training CatBoost Classifier")
+    logger.info("="*60)
+
+    cat_config = config['models']['catboost']
+
+    # Create model
+    model = CatBoostClassifier(
+        iterations=cat_config['iterations'],
+        depth=cat_config['depth'],
+        learning_rate=cat_config['learning_rate'],
+        random_state=cat_config['random_state'],
+        verbose=cat_config['verbose'],
+        thread_count=cat_config['thread_count']
+    )
+
+    # Log parameters to MLflow
+    if mlflow_run:
+        mlflow.log_params({
+            'model_type': 'CatBoost',
+            'iterations': cat_config['iterations'],
+            'depth': cat_config['depth'],
+            'learning_rate': cat_config['learning_rate']
+        })
+
+    # Train model
+    logger.info("Training model...")
+    model.fit(X_train, y_train)
+    logger.info("Training completed ✓")
+
+    return model
+
+
 def train_models(config_path: str = "src/config/config.yaml"):
     """
     Main training pipeline - trains all enabled models
+    UPDATED: Now includes LightGBM and CatBoost
 
     Args:
         config_path: Path to configuration file
@@ -219,6 +318,7 @@ def train_models(config_path: str = "src/config/config.yaml"):
 
                 # Save model
                 model_path = save_model(model_rf, 'random_forest', metrics, config_path)
+
                 trained_models['random_forest'] = {
                     'model': model_rf,
                     'metrics': metrics,
@@ -247,6 +347,7 @@ def train_models(config_path: str = "src/config/config.yaml"):
 
                 # Save model
                 model_path = save_model(model_xgb, 'xgboost', metrics, config_path)
+
                 trained_models['xgboost'] = {
                     'model': model_xgb,
                     'metrics': metrics,
@@ -255,18 +356,77 @@ def train_models(config_path: str = "src/config/config.yaml"):
 
                 logger.info(f"XGBoost Accuracy: {metrics['accuracy']:.4f}")
 
+        # Train LightGBM
+        if config['models']['lightgbm']['enabled']:
+            with mlflow.start_run(run_name=f"{mlflow_config['run_name_prefix']}_lightgbm") as run:
+                logger.info(f"\nMLflow Run ID: {run.info.run_id}")
+
+                model_lgbm = train_lightgbm(X_train, y_train, config, mlflow_run=run)
+
+                # Evaluate on test set
+                from src.training.evaluate import evaluate_model
+                metrics = evaluate_model(model_lgbm, X_test, y_test, "LightGBM")
+
+                # Log metrics to MLflow
+                mlflow.log_metrics(metrics)
+
+                # Log model to MLflow
+                if mlflow_config['log_models']:
+                    mlflow.sklearn.log_model(model_lgbm, "model")
+
+                # Save model
+                model_path = save_model(model_lgbm, 'lightgbm', metrics, config_path)
+
+                trained_models['lightgbm'] = {
+                    'model': model_lgbm,
+                    'metrics': metrics,
+                    'path': model_path
+                }
+
+                logger.info(f"LightGBM Accuracy: {metrics['accuracy']:.4f}")
+
+        # Train CatBoost
+        if config['models']['catboost']['enabled']:
+            with mlflow.start_run(run_name=f"{mlflow_config['run_name_prefix']}_catboost") as run:
+                logger.info(f"\nMLflow Run ID: {run.info.run_id}")
+
+                model_cat = train_catboost(X_train, y_train, config, mlflow_run=run)
+
+                # Evaluate on test set
+                from src.training.evaluate import evaluate_model
+                metrics = evaluate_model(model_cat, X_test, y_test, "CatBoost")
+
+                # Log metrics to MLflow
+                mlflow.log_metrics(metrics)
+
+                # Log model to MLflow
+                if mlflow_config['log_models']:
+                    mlflow.sklearn.log_model(model_cat, "model")
+
+                # Save model
+                model_path = save_model(model_cat, 'catboost', metrics, config_path)
+
+                trained_models['catboost'] = {
+                    'model': model_cat,
+                    'metrics': metrics,
+                    'path': model_path
+                }
+
+                logger.info(f"CatBoost Accuracy: {metrics['accuracy']:.4f}")
+
         # Determine best model
-        best_model_name = max(trained_models.keys(), 
-                             key=lambda k: trained_models[k]['metrics']['accuracy'])
-        best_model_info = trained_models[best_model_name]
+        if trained_models:
+            best_model_name = max(trained_models.keys(),
+                                 key=lambda k: trained_models[k]['metrics']['accuracy'])
+            best_model_info = trained_models[best_model_name]
 
-        logger.info("="*60)
-        logger.info(f"Best Model: {best_model_name.upper()}")
-        logger.info(f"Accuracy: {best_model_info['metrics']['accuracy']:.4f}")
-        logger.info("="*60)
+            logger.info("="*60)
+            logger.info(f"Best Model: {best_model_name.upper()}")
+            logger.info(f"Accuracy: {best_model_info['metrics']['accuracy']:.4f}")
+            logger.info("="*60)
 
-        # Save best model as default for API
-        save_best_model_as_default(best_model_info['path'], config_path)
+            # Save best model as default for API
+            save_best_model_as_default(best_model_info['path'], config_path)
 
         return trained_models
 
@@ -296,7 +456,7 @@ def main():
                 logger.info(f"    {metric}: {value:.4f}")
 
         logger.info("\n" + "="*70)
-        logger.info("✅ MODEL TRAINING COMPLETED SUCCESSFULLY!")
+        logger.info("MODEL TRAINING COMPLETED SUCCESSFULLY!")
         logger.info("="*70)
 
     except Exception as e:
