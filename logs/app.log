@@ -1465,3 +1465,209 @@ Confusion Matrix:
 ======================================================================
 2025-12-30 19:50:45,844 - __main__ - INFO - ✅ Your ML Pipeline is Ready!
 2025-12-30 19:50:45,844 - __main__ - INFO - ======================================================================
+2025-12-31 19:04:12,514 - __main__ - INFO - ======================================================================
+2025-12-31 19:04:12,514 - __main__ - INFO - STARTING PURE SBERT TRAINING WITH VECTOR STORE
+2025-12-31 19:04:12,515 - __main__ - INFO - ======================================================================
+2025-12-31 19:04:12,541 - src.models.sbert_model_vectorstore - INFO - ======================================================================
+2025-12-31 19:04:12,541 - src.models.sbert_model_vectorstore - INFO - TRAINING SBERT WITH VECTOR STORE
+2025-12-31 19:04:12,542 - src.models.sbert_model_vectorstore - INFO - ======================================================================
+2025-12-31 19:04:12,563 - src.models.sbert_model_vectorstore - INFO - 
+Loading data from data/processed/processed_data.csv
+2025-12-31 19:04:12,670 - src.models.sbert_model_vectorstore - INFO - ✓ Data loaded: (30000, 6)
+2025-12-31 19:04:12,670 - src.models.sbert_model_vectorstore - INFO - 
+Extracting unique questions...
+2025-12-31 19:04:12,685 - src.models.sbert_model_vectorstore - INFO - ✓ Found 55161 unique questions
+2025-12-31 19:04:12,686 - src.models.sbert_model_vectorstore - INFO - ======================================================================
+2025-12-31 19:04:12,686 - src.models.sbert_model_vectorstore - INFO - INITIALIZING SBERT WITH VECTOR STORE
+2025-12-31 19:04:12,686 - src.models.sbert_model_vectorstore - INFO - ======================================================================
+2025-12-31 19:04:12,686 - src.models.sbert_model_vectorstore - INFO - 
+⏳ Loading SBERT model: all-mpnet-base-v2
+2025-12-31 19:04:34,959 - src.models.sbert_model_vectorstore - INFO - ✓ Model loaded
+2025-12-31 19:04:34,959 - src.models.sbert_model_vectorstore - INFO -   Model: all-mpnet-base-v2
+2025-12-31 19:04:34,959 - src.models.sbert_model_vectorstore - INFO -   Device: cpu
+2025-12-31 19:04:34,959 - src.models.sbert_model_vectorstore - INFO -   Embedding dim: 768
+2025-12-31 19:04:34,959 - src.models.sbert_model_vectorstore - INFO - ✓ Vector store initialized
+2025-12-31 19:04:34,960 - src.models.sbert_model_vectorstore - INFO - ======================================================================
+2025-12-31 19:04:34,960 - src.models.sbert_model_vectorstore - INFO - BUILDING VECTOR STORE INDEX
+2025-12-31 19:04:34,960 - src.models.sbert_model_vectorstore - INFO - ======================================================================
+2025-12-31 19:04:34,960 - src.models.sbert_model_vectorstore - INFO - 
+1. Encoding 55161 questions...
+2025-12-31 19:23:25,467 - src.models.sbert_model_vectorstore - INFO - ✓ Embeddings created: (55161, 768)
+2025-12-31 19:23:25,494 - src.models.sbert_model_vectorstore - INFO - 
+2. Building FAISS index...
+2025-12-31 19:23:25,583 - src.models.sbert_model_vectorstore - INFO - ✓ FAISS index built
+2025-12-31 19:23:25,583 - src.models.sbert_model_vectorstore - INFO -   Index size: 55161 vectors
+2025-12-31 19:23:25,583 - src.models.sbert_model_vectorstore - INFO -   Dimension: 768
+2025-12-31 19:23:25,584 - src.models.sbert_model_vectorstore - INFO - 
+3. Building question mapping...
+2025-12-31 19:23:25,637 - src.models.sbert_model_vectorstore - INFO - ✓ Mapping created: 55161 entries
+2025-12-31 19:23:25,638 - src.models.sbert_model_vectorstore - INFO - 
+======================================================================
+2025-12-31 19:23:25,638 - src.models.sbert_model_vectorstore - INFO - ✅ VECTOR STORE READY!
+2025-12-31 19:23:25,638 - src.models.sbert_model_vectorstore - INFO - ======================================================================
+2025-12-31 19:23:25,641 - src.models.sbert_model_vectorstore - INFO - Saving vector store to src\models\vectorstore...
+2025-12-31 19:23:25,806 - src.models.sbert_model_vectorstore - INFO -   ✓ FAISS index saved
+2025-12-31 19:23:25,822 - src.models.sbert_model_vectorstore - INFO -   ✓ Question mapping saved
+2025-12-31 19:23:26,376 - src.models.sbert_model_vectorstore - INFO -   ✓ Embedding cache saved
+2025-12-31 19:23:26,378 - src.models.sbert_model_vectorstore - INFO -   ✓ Metadata saved
+2025-12-31 19:23:26,379 - src.models.sbert_model_vectorstore - INFO - ✓ Vector store saved successfully!
+2025-12-31 19:23:26,434 - src.models.sbert_model_vectorstore - INFO - 
+Finding optimal threshold...
+2025-12-31 19:23:26,442 - src.models.sbert_model_vectorstore - INFO - Making predictions for 19200 pairs...
+2025-12-31 19:23:27,705 - src.models.sbert_model_vectorstore - INFO - ✓ Predictions complete
+2025-12-31 19:23:27,712 - src.models.sbert_model_vectorstore - INFO -   Threshold 0.60: F1 = 0.7168
+2025-12-31 19:23:27,713 - src.models.sbert_model_vectorstore - INFO - Making predictions for 19200 pairs...
+2025-12-31 19:23:29,103 - src.models.sbert_model_vectorstore - INFO - ✓ Predictions complete
+2025-12-31 19:23:29,109 - src.models.sbert_model_vectorstore - INFO -   Threshold 0.65: F1 = 0.7414
+2025-12-31 19:23:29,109 - src.models.sbert_model_vectorstore - INFO - Making predictions for 19200 pairs...
+2025-12-31 19:23:30,126 - src.models.sbert_model_vectorstore - INFO - ✓ Predictions complete
+2025-12-31 19:23:30,129 - src.models.sbert_model_vectorstore - INFO -   Threshold 0.70: F1 = 0.7597
+2025-12-31 19:23:30,129 - src.models.sbert_model_vectorstore - INFO - Making predictions for 19200 pairs...
+2025-12-31 19:23:31,074 - src.models.sbert_model_vectorstore - INFO - ✓ Predictions complete
+2025-12-31 19:23:31,077 - src.models.sbert_model_vectorstore - INFO -   Threshold 0.75: F1 = 0.7663
+2025-12-31 19:23:31,078 - src.models.sbert_model_vectorstore - INFO - Making predictions for 19200 pairs...
+2025-12-31 19:23:32,072 - src.models.sbert_model_vectorstore - INFO - ✓ Predictions complete
+2025-12-31 19:23:32,075 - src.models.sbert_model_vectorstore - INFO -   Threshold 0.80: F1 = 0.7474
+2025-12-31 19:23:32,075 - src.models.sbert_model_vectorstore - INFO - Making predictions for 19200 pairs...
+2025-12-31 19:23:33,054 - src.models.sbert_model_vectorstore - INFO - ✓ Predictions complete
+2025-12-31 19:23:33,057 - src.models.sbert_model_vectorstore - INFO -   Threshold 0.85: F1 = 0.6858
+2025-12-31 19:23:33,057 - src.models.sbert_model_vectorstore - INFO - 
+✓ Optimal threshold: 0.75
+2025-12-31 19:23:33,057 - src.models.sbert_model_vectorstore - INFO - 
+Evaluating on test set...
+2025-12-31 19:23:33,057 - src.models.sbert_model_vectorstore - INFO - Making predictions for 6000 pairs...
+2025-12-31 19:23:33,394 - src.models.sbert_model_vectorstore - INFO - ✓ Predictions complete
+2025-12-31 19:23:33,407 - src.models.sbert_model_vectorstore - INFO - 
+📊 Results:
+2025-12-31 19:23:33,408 - src.models.sbert_model_vectorstore - INFO -   Accuracy:  0.8098 (80.98%)
+2025-12-31 19:23:33,408 - src.models.sbert_model_vectorstore - INFO -   Precision: 0.6880
+2025-12-31 19:23:33,408 - src.models.sbert_model_vectorstore - INFO -   Recall:    0.8794
+2025-12-31 19:23:33,409 - src.models.sbert_model_vectorstore - INFO -   F1 Score:  0.7720
+2025-12-31 19:23:33,409 - src.models.sbert_model_vectorstore - INFO -   ROC-AUC:   0.8990
+2025-12-31 19:23:33,413 - __main__ - INFO - 
+======================================================================
+2025-12-31 19:23:33,413 - __main__ - INFO - ✅ TRAINING COMPLETED SUCCESSFULLY!
+2025-12-31 19:23:33,414 - __main__ - INFO - ======================================================================
+2025-12-31 19:23:33,414 - __main__ - INFO - 
+📊 Final Results:
+2025-12-31 19:23:33,414 - __main__ - INFO -   Model: Pure SBERT with Vector Store (all-mpnet-base-v2)
+2025-12-31 19:23:33,414 - __main__ - INFO -   Threshold: 0.75
+2025-12-31 19:23:33,414 - __main__ - INFO -   Accuracy: 0.8098 (80.98%)
+2025-12-31 19:23:33,415 - __main__ - INFO -   Precision: 0.6880
+2025-12-31 19:23:33,415 - __main__ - INFO -   Recall: 0.8794
+2025-12-31 19:23:33,415 - __main__ - INFO -   F1 Score: 0.7720
+2025-12-31 19:23:33,415 - __main__ - INFO -   ROC-AUC: 0.8990
+2025-12-31 19:23:33,415 - __main__ - INFO - 
+======================================================================
+2025-12-31 19:23:33,415 - __main__ - INFO - 🔍 TESTING SIMILARITY SEARCH
+2025-12-31 19:23:33,415 - __main__ - INFO - ======================================================================
+2025-12-31 19:23:33,416 - __main__ - INFO - 
+Query: 'How do I learn Python?'
+2025-12-31 19:23:33,513 - __main__ - INFO - Top 3 similar questions:
+2025-12-31 19:23:33,514 - __main__ - INFO -   1. [0.986] how do i learn python...
+2025-12-31 19:23:33,514 - __main__ - INFO -   2. [0.930] i want to learn python where do i start...
+2025-12-31 19:23:33,514 - __main__ - INFO -   3. [0.900] what are some of the best ways to learn python...
+2025-12-31 19:23:33,514 - __main__ - INFO - 
+Query: 'What is machine learning?'
+2025-12-31 19:23:33,593 - __main__ - INFO - Top 3 similar questions:
+2025-12-31 19:23:33,593 - __main__ - INFO -   1. [0.767] how can i understand machine learning...
+2025-12-31 19:23:33,594 - __main__ - INFO -   2. [0.679] how do i learn machine learning...
+2025-12-31 19:23:33,594 - __main__ - INFO -   3. [0.675] how can i learn machine learning...
+2025-12-31 19:23:33,594 - __main__ - INFO - 
+Query: 'How can I improve my programming skills?'
+2025-12-31 19:23:33,673 - __main__ - INFO - Top 3 similar questions:
+2025-12-31 19:23:33,674 - __main__ - INFO -   1. [0.955] how can i improve my computer programming skills...
+2025-12-31 19:23:33,674 - __main__ - INFO -   2. [0.831] how do i push myself to work on my skills in programming...
+2025-12-31 19:23:33,674 - __main__ - INFO -   3. [0.819] what can i do to improve my java programming skills...
+2025-12-31 19:23:33,674 - __main__ - INFO - 
+======================================================================
+2025-12-31 19:23:33,675 - __main__ - INFO - 📦 VECTOR STORE STATISTICS
+2025-12-31 19:23:33,675 - __main__ - INFO - ======================================================================
+2025-12-31 19:23:33,675 - __main__ - INFO -   Total vectors: 55161
+2025-12-31 19:23:33,675 - __main__ - INFO -   Embedding dimension: 768
+2025-12-31 19:23:33,675 - __main__ - INFO -   Cached embeddings: 55164
+2025-12-31 19:23:33,676 - __main__ - INFO -   Storage location: src/models/vectorstore/
+2025-12-31 19:23:33,676 - __main__ - INFO - 
+======================================================================
+2025-12-31 19:23:33,676 - __main__ - INFO - 🚀 NEXT STEPS
+2025-12-31 19:23:33,676 - __main__ - INFO - ======================================================================
+2025-12-31 19:23:33,676 - __main__ - INFO - 
+1. Compare with traditional models:
+2025-12-31 19:23:33,677 - __main__ - INFO -    python compare_all_models.py
+2025-12-31 19:23:33,677 - __main__ - INFO - 
+2. Test predictions:
+2025-12-31 19:23:33,677 - __main__ - INFO -    python test_sbert_predictions.py
+2025-12-31 19:23:33,677 - __main__ - INFO - 
+3. Start API with SBERT:
+2025-12-31 19:23:33,677 - __main__ - INFO -    python main_cli.py serve
+2025-12-31 19:23:33,678 - __main__ - INFO - 
+4. Test similarity search:
+2025-12-31 19:23:33,678 - __main__ - INFO -    python test_similarity_search.py
+2025-12-31 19:23:33,678 - __main__ - INFO - 
+5. Load model later (fast!):
+2025-12-31 19:23:33,678 - __main__ - INFO -    from src.models.sbert_model_vectorstore import SBERTVectorStore
+2025-12-31 19:23:33,678 - __main__ - INFO -    detector = SBERTVectorStore.load_vectorstore()
+2025-12-31 19:23:33,679 - __main__ - INFO - 
+======================================================================
+2025-12-31 19:51:12,822 - src.models.sbert_model_vectorstore - INFO - Loading vector store from src\models\vectorstore...
+2025-12-31 19:51:12,824 - src.models.sbert_model_vectorstore - INFO - ======================================================================
+2025-12-31 19:51:12,824 - src.models.sbert_model_vectorstore - INFO - INITIALIZING SBERT WITH VECTOR STORE
+2025-12-31 19:51:12,824 - src.models.sbert_model_vectorstore - INFO - ======================================================================
+2025-12-31 19:51:12,825 - src.models.sbert_model_vectorstore - INFO - 
+⏳ Loading SBERT model: all-mpnet-base-v2
+2025-12-31 19:51:14,889 - src.models.sbert_model_vectorstore - INFO - ✓ Model loaded
+2025-12-31 19:51:14,890 - src.models.sbert_model_vectorstore - INFO -   Model: all-mpnet-base-v2
+2025-12-31 19:51:14,890 - src.models.sbert_model_vectorstore - INFO -   Device: cpu
+2025-12-31 19:51:14,890 - src.models.sbert_model_vectorstore - INFO -   Embedding dim: 768
+2025-12-31 19:51:14,891 - src.models.sbert_model_vectorstore - INFO - ✓ Vector store initialized
+2025-12-31 19:51:15,116 - src.models.sbert_model_vectorstore - INFO -   ✓ FAISS index loaded (55161 vectors)
+2025-12-31 19:51:15,130 - src.models.sbert_model_vectorstore - INFO -   ✓ Question mapping loaded (55161 entries)
+2025-12-31 19:51:15,505 - src.models.sbert_model_vectorstore - INFO -   ✓ Embedding cache loaded (55161 entries)
+2025-12-31 19:51:15,505 - src.models.sbert_model_vectorstore - INFO - ✓ Vector store loaded successfully!
+2025-12-31 19:51:17,500 - src.models.sbert_model_vectorstore - INFO - Loading vector store from src\models\vectorstore...
+2025-12-31 19:51:17,501 - src.models.sbert_model_vectorstore - INFO - ======================================================================
+2025-12-31 19:51:17,501 - src.models.sbert_model_vectorstore - INFO - INITIALIZING SBERT WITH VECTOR STORE
+2025-12-31 19:51:17,501 - src.models.sbert_model_vectorstore - INFO - ======================================================================
+2025-12-31 19:51:17,502 - src.models.sbert_model_vectorstore - INFO - 
+⏳ Loading SBERT model: all-mpnet-base-v2
+2025-12-31 19:51:19,350 - src.models.sbert_model_vectorstore - INFO - ✓ Model loaded
+2025-12-31 19:51:19,350 - src.models.sbert_model_vectorstore - INFO -   Model: all-mpnet-base-v2
+2025-12-31 19:51:19,350 - src.models.sbert_model_vectorstore - INFO -   Device: cpu
+2025-12-31 19:51:19,350 - src.models.sbert_model_vectorstore - INFO -   Embedding dim: 768
+2025-12-31 19:51:19,351 - src.models.sbert_model_vectorstore - INFO - ✓ Vector store initialized
+2025-12-31 19:51:19,508 - src.models.sbert_model_vectorstore - INFO -   ✓ FAISS index loaded (55161 vectors)
+2025-12-31 19:51:19,520 - src.models.sbert_model_vectorstore - INFO -   ✓ Question mapping loaded (55161 entries)
+2025-12-31 19:51:19,878 - src.models.sbert_model_vectorstore - INFO -   ✓ Embedding cache loaded (55161 entries)
+2025-12-31 19:51:19,879 - src.models.sbert_model_vectorstore - INFO - ✓ Vector store loaded successfully!
+2025-12-31 19:51:20,338 - src.models.sbert_model_vectorstore - INFO - Loading vector store from src\models\vectorstore...
+2025-12-31 19:51:20,339 - src.models.sbert_model_vectorstore - INFO - ======================================================================
+2025-12-31 19:51:20,339 - src.models.sbert_model_vectorstore - INFO - INITIALIZING SBERT WITH VECTOR STORE
+2025-12-31 19:51:20,339 - src.models.sbert_model_vectorstore - INFO - ======================================================================
+2025-12-31 19:51:20,339 - src.models.sbert_model_vectorstore - INFO - 
+⏳ Loading SBERT model: all-mpnet-base-v2
+2025-12-31 19:51:22,176 - src.models.sbert_model_vectorstore - INFO - ✓ Model loaded
+2025-12-31 19:51:22,176 - src.models.sbert_model_vectorstore - INFO -   Model: all-mpnet-base-v2
+2025-12-31 19:51:22,177 - src.models.sbert_model_vectorstore - INFO -   Device: cpu
+2025-12-31 19:51:22,177 - src.models.sbert_model_vectorstore - INFO -   Embedding dim: 768
+2025-12-31 19:51:22,177 - src.models.sbert_model_vectorstore - INFO - ✓ Vector store initialized
+2025-12-31 19:51:22,305 - src.models.sbert_model_vectorstore - INFO -   ✓ FAISS index loaded (55161 vectors)
+2025-12-31 19:51:22,320 - src.models.sbert_model_vectorstore - INFO -   ✓ Question mapping loaded (55161 entries)
+2025-12-31 19:51:22,602 - src.models.sbert_model_vectorstore - INFO -   ✓ Embedding cache loaded (55161 entries)
+2025-12-31 19:51:22,602 - src.models.sbert_model_vectorstore - INFO - ✓ Vector store loaded successfully!
+2025-12-31 19:51:22,678 - src.models.sbert_model_vectorstore - INFO - Making predictions for 100 pairs...
+2025-12-31 19:51:22,685 - src.models.sbert_model_vectorstore - INFO - ✓ Predictions complete
+2025-12-31 19:51:22,750 - src.models.sbert_model_vectorstore - INFO - Loading vector store from src\models\vectorstore...
+2025-12-31 19:51:22,751 - src.models.sbert_model_vectorstore - INFO - ======================================================================
+2025-12-31 19:51:22,751 - src.models.sbert_model_vectorstore - INFO - INITIALIZING SBERT WITH VECTOR STORE
+2025-12-31 19:51:22,752 - src.models.sbert_model_vectorstore - INFO - ======================================================================
+2025-12-31 19:51:22,752 - src.models.sbert_model_vectorstore - INFO - 
+⏳ Loading SBERT model: all-mpnet-base-v2
+2025-12-31 19:51:24,855 - src.models.sbert_model_vectorstore - INFO - ✓ Model loaded
+2025-12-31 19:51:24,855 - src.models.sbert_model_vectorstore - INFO -   Model: all-mpnet-base-v2
+2025-12-31 19:51:24,855 - src.models.sbert_model_vectorstore - INFO -   Device: cpu
+2025-12-31 19:51:24,855 - src.models.sbert_model_vectorstore - INFO -   Embedding dim: 768
+2025-12-31 19:51:24,855 - src.models.sbert_model_vectorstore - INFO - ✓ Vector store initialized
+2025-12-31 19:51:24,948 - src.models.sbert_model_vectorstore - INFO -   ✓ FAISS index loaded (55161 vectors)
+2025-12-31 19:51:24,963 - src.models.sbert_model_vectorstore - INFO -   ✓ Question mapping loaded (55161 entries)
+2025-12-31 19:51:25,213 - src.models.sbert_model_vectorstore - INFO -   ✓ Embedding cache loaded (55161 entries)
+2025-12-31 19:51:25,214 - src.models.sbert_model_vectorstore - INFO - ✓ Vector store loaded successfully!

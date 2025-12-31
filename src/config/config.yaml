@@ -182,3 +182,11 @@ monitoring:
   data_drift_threshold: 0.05
   model_drift_threshold: 0.1
   performance_threshold: 0.75
+
+# Pure SBERT Configuration
+sbert:
+  enabled: true
+  model_name: 'all-mpnet-base-v2'  # Best: all-mpnet-base-v2, Fast: all-MiniLM-L6-v2
+  batch_size: 32
+  threshold: 0.75  # Will be optimized during training
+  use_gpu: true
