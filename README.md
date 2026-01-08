@@ -104,7 +104,6 @@ quora-question-pairs/
 ### Installation
 
 1. **Clone the repository**
-```bash
 git clone https://github.com/yourusername/quora-question-pairs.git
 cd quora-question-pairs
 ```
