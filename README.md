@@ -134,7 +134,6 @@ mv train.csv data/raw/
 
 #### Option 1: Complete Pipeline (Recommended)
 
-```bash
 # 1. Data Pipeline
 python run_data_pipeline.py
 
@@ -150,7 +149,6 @@ uvicorn src.serving.app:app --reload
 
 #### Option 2: Using Docker
 
-```bash
 # Build and run everything
 docker-compose up
 
