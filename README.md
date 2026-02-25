@@ -104,8 +104,8 @@ quora-question-pairs/
 ### Installation
 
 1. **Clone the repository**
-git clone https://github.com/yourusername/quora-question-pairs.git
-cd quora-question-pairs
+git clone https://github.com/KrishnaSA05/ML-Project-Duplicate-Question-Pairs.git
+cd ML-Project-Duplicate-Question-Pairs
 ```
 
 2. **Create virtual environment**
@@ -389,6 +389,3 @@ For detailed documentation, see:
 
 If you find this project helpful, please consider giving it a star!
 
----
-
-**Built with ❤️ for the ML community**
