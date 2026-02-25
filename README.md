@@ -23,10 +23,22 @@ This system uses advanced NLP features and machine learning models (Random Fores
 
 ## 📊 Model Performance
 
-| Model | Accuracy | Precision | Recall | F1 Score | ROC AUC |
-|-------|----------|-----------|--------|----------|---------|
-| Random Forest | 78-80% | 76-78% | 72-75% | 74-76% | 85-87% |
-| **XGBoost** | **79-82%** | **77-79%** | **74-77%** | **75-78%** | **86-88%** |
+| Model | Accuracy | Precision | Recall | F1 Score | ROC-AUC | Inference | Model Size |
+|-------|----------|-----------|--------|----------|---------|-----------|------------|
+| **SBERT** 🥇 | **80.98%** | 68.80% | **87.94%** | **77.20%** | **89.90%** | 100ms | 500MB |
+| **CatBoost** ⚡ | 80.20% | **73.26%** | 72.33% | 72.79% | 88.43% | **40ms** | 50MB |
+| **LightGBM** | 79.48% | 72.70% | 70.41% | 71.54% | 88.15% | 35ms | 48MB |
+| **XGBoost** | 78.45% | 71.04% | 69.46% | 70.24% | 87.16% | 45ms | 52MB |
+| **Random Forest** | 75.40% | 69.62% | 58.22% | 63.41% | 84.28% | 50ms | 45MB |
+
+## **Key Insights**
+
+✅ **SBERT** - Best for maximizing duplicate detection (highest recall: 87.94%)  
+✅ **CatBoost** - Best for production deployment (2.5x faster, highest precision: 73.26%)  
+✅ **Improvement** - 5.6 percentage point gain over baseline Random Forest  
+✅ **ROC-AUC** - 89.9% shows excellent discrimination capability
+
+
 
 ## 🏗️ Project Structure
 
