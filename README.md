@@ -13,13 +13,14 @@ This system uses advanced NLP features and machine learning models (Random Fores
 
 ### Key Features
 
-- ✅ **Complete Data Pipeline**: Automated data ingestion, preprocessing, and validation
-- ✅ **Advanced Feature Engineering**: 6,021 features including BOW, fuzzy matching, and token features
-- ✅ **Multiple ML Models**: Random Forest and XGBoost with hyperparameter tuning
-- ✅ **MLflow Integration**: Full experiment tracking and model versioning
+- ✅ **Complete Data Pipeline**: Automated data ingestion, preprocessing, and validation.
+- ✅ **Advanced Feature Engineering**: 6,021 features including BOW, fuzzy matching, and token features.
+- ✅ **Multiple ML Models**: Random Forest and XGBoost with hyperparameter tuning.
+- ✅ **MLflow Integration**: Full experiment tracking and model versioning.
 - ✅ **REST API**: Production-ready FastAPI service with interactive documentation
-- ✅ **Docker Support**: Containerized training and serving
-- ✅ **CI/CD Pipeline**: Automated testing and deployment with GitHub Actions
+- 
+- ✅ **Docker Support**: Containerized training and serving.
+- ✅ **CI/CD Pipeline**: Automated testing and deployment with GitHub Actions.
 
 ## 📊 Model Performance
 
